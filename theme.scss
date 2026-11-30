@@ -150,3 +150,11 @@ body:has(.hero-full) #title-block-header { display: none; }
 }
 .dash-clear:hover { background: #D194FF; }
 @media (max-width: 600px) { .dash-search-note { flex-direction: column; align-items: flex-start; } }
+
+/* Reset all filters (an Observable Inputs button): white with ink text, like the
+   site's other secondary buttons, turning green on hover */
+.panel-sidebar form button {
+  background: #ffffff; color: #111111; border: 2px solid #111111; border-radius: 0;
+  box-shadow: 3px 3px 0 #111111; font-weight: 700; padding: 0.35rem 0.9rem; cursor: pointer;
+}
+.panel-sidebar form button:hover, .panel-sidebar form button:focus-visible { background: #5FD505; color: #111111; }
