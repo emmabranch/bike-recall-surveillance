@@ -1,12 +1,30 @@
-/* Bike recall surveillance: project colours (Hi-vis) */
+/* Bike recall surveillance: project colours (Electric purple, Colour block style) */
 /*-- scss:defaults --*/
 
 /*-- scss:rules --*/
 :root {
-  --eb-accent: #6b5f00;
-  --eb-accent-2: #e3c600;
-  --eb-accent-light: #ffe94d;
-  --eb-hero-glow: rgba(227, 198, 0, 0.22);
+  --eb-accent: #8800F0;
+  --eb-accent-2: #5FD505;
+  --eb-accent-light: #D194FF;
+  --eb-pop: #5FD505;
+  --eb-hero-glow: rgba(0, 0, 0, 0);
+  /* Colour block style: hero in the main purple, paper text, green accent words and button */
+  --eb-hero-shade: 136, 0, 240;
+  --eb-hero-ink: #F3EEE3;
+  --eb-hero-accent: var(--eb-pop);
+  --eb-hero-btn: var(--eb-pop);
+  --eb-hero-btn-ink: #111111;
+  --eb-stripe: #111111;
+}
+
+/* Hero: solid purple behind the text, then a short fade so the yearly
+   stripes on the right keep their true colours, with ink gaps between them */
+.hero-full::before {
+  background: linear-gradient(100deg, rgba(136, 0, 240, 1) 0%, rgba(136, 0, 240, 1) 60%, rgba(136, 0, 240, 0.6) 72%, rgba(136, 0, 240, 0) 85%);
+}
+.hero-full .hero-bg rect { stroke: #111111; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+@media (max-width: 700px) {
+  .hero-full::before { background: linear-gradient(100deg, rgba(136, 0, 240, 0.97) 0%, rgba(136, 0, 240, 0.92) 60%, rgba(136, 0, 240, 0.85) 100%); }
 }
 
 /* Pages without a hero: a little more space under the navbar */
@@ -79,7 +97,7 @@ body:has(.hero-full) #title-block-header { display: none; }
 .heat thead th { text-align: center; font-size: 0.85rem; }
 .heat td { min-width: 6.5rem; height: 2.1rem; text-align: center; border-radius: 0; cursor: pointer; font-variant-numeric: tabular-nums; }
 .heat td:hover, .heat td:focus { outline: 2px solid #111111; outline-offset: -2px; }
-.heat td.selected { outline: 3px solid #e3c600; outline-offset: -3px; font-weight: 700; }
+.heat td.selected { outline: 3px solid #8800F0; outline-offset: -3px; font-weight: 700; }
 
 /* Recall table: let long titles wrap */
 .recall-table table td, .recall-table table th { white-space: normal !important; vertical-align: top; }
@@ -123,12 +141,12 @@ body:has(.hero-full) #title-block-header { display: none; }
 /* Dashboard search banner */
 .dash-search-note {
   display: flex; gap: 1rem; align-items: center; justify-content: space-between;
-  background: #fff8cc; border: 2px solid #111111; border-left: 8px solid #e3c600; border-radius: 0;
+  background: #F1E2FF; border: 2px solid #111111; border-left: 8px solid #8800F0; border-radius: 0;
   padding: 0.6rem 0.9rem; margin: 0 0 1rem; font-size: 0.92rem; color: #111111;
 }
 .dash-clear {
   flex: none; border: 2px solid #111111; font-weight: 700; background: #ffffff; color: #111111;
   border-radius: 0; padding: 0.25rem 0.7rem; font-size: 0.85rem; cursor: pointer;
 }
-.dash-clear:hover { background: #ffe94d; }
+.dash-clear:hover { background: #D194FF; }
 @media (max-width: 600px) { .dash-search-note { flex-direction: column; align-items: flex-start; } }

@@ -239,7 +239,7 @@ html`<div class="dash-chart-title">${view === "By hazard"
       y: {domain: [0, maxV], ticks: 3, label: null, grid: true, tickFormat: "~s"},
       marks: [
         Plot.rectY(rows, {
-          x: "year", interval: 1, y: "value", fill: "#e3c600", stroke: eb.ink, strokeWidth: 0.4,
+          x: "year", interval: 1, y: "value", fill: "#8800F0", stroke: eb.ink, strokeWidth: 0.4,
           fillOpacity: d => d.year === maxYear ? 0.45 : 1,
           insetLeft: 0.5, insetRight: 0.5,
           tip: true,

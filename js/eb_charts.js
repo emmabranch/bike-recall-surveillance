@@ -33,20 +33,21 @@ export const ebDiv = ["#A3241A", "#E08A6E", "#F3EEE3", "#8A9BEA", "#1F33B5"];
 
 // Project accents, from the kit README: [accent, accent-2, accent-light]
 export const ebProjects = {
-  "redcap-starter-kit":         ["#6b4c9a", "#a07cc5", "#c9b2ea"],
-  "bc-housing-indicators":      ["#3b3fc4", "#7b80f2", "#aab0ff"],
-  "bc-fish-stock-status":       ["#0f7f66", "#3fbf9a", "#7fe0c4"],
-  "bc-lightstation-qc":         ["#1f5f99", "#4aa3df", "#8ccaf2"],
-  "bc-wildfire-bigquery":       ["#b33a0e", "#f4a259", "#ffb347"],
-  "vch-climate-equity-profile": ["#3f7d2c", "#8cc152", "#b5e08a"],
-  "ontario-claims-caribou":     ["#94661a", "#d9a441", "#f0c674"],
-  "bc-salmon-explorer":         ["#c2415e", "#f08aa0", "#ffb0c0"],
-  "salish-sea-whales":          ["#8a4a72", "#cf86ae", "#f0bcd8"],
-  "bike-recall-surveillance":   ["#6b5f00", "#e3c600", "#ffe94d"],
-  "gravel-geometry":            ["#7a5c43", "#c19a6b", "#e2c9a6"]
+  "redcap-starter-kit":         ["#5035FF", "#FDA4A5", "#AEA2FF"],
+  "bc-housing-indicators":      ["#006C5F", "#B8B4FD", "#00C3AC"],
+  "bc-fish-stock-status":       ["#006F2E", "#E3B706", "#00C853"],
+  "bc-lightstation-qc":         ["#8A5300", "#F9AD1E", "#FA9600"],
+  "bc-wildfire-bigquery":       ["#BB1F00", "#DABA06", "#FF8E78"],
+  "vch-climate-equity-profile": ["#006789", "#AEB7FD", "#00BAF8"],
+  "ontario-claims-caribou":     ["#126F00", "#D0ACFD", "#21C900"],
+  "bc-salmon-explorer":         ["#C1002D", "#FDA4A4", "#FF89A5"],
+  "salish-sea-whales":          ["#0056D6", "#FDA4A4", "#7AAFFF"],
+  "bike-recall-surveillance":   ["#8800F0", "#5FD505", "#D194FF"],
+  "gravel-geometry":            ["#7E5800", "#AEB7FD", "#E5A000"],
+  "scotland-seas-indicators":   ["#546700", "#CEADFD", "#98BA00"]
 };
 
-// n = 1 main highlight, 2 second tone, 3 light tone
+// n = 1 main colour, 2 pop (contrasting colour), 3 light tone
 export function ebAccent(project, n = 1) {
   const p = ebProjects[project];
   return p ? p[n - 1] : eb.cobalt;

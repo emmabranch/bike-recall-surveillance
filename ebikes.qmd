@@ -123,7 +123,7 @@ As a share of all bicycle recalls, e-bikes went from `r pct(share_first)` in 200
     y: {label: "Share of all recall events", tickFormat: "%", grid: true},
     marks: [
       Plot.barY(rows, {
-        x: "period", y: "share", fill: "#e3c600", stroke: eb.ink, strokeWidth: 0.5, insetLeft: 6, insetRight: 6,
+        x: "period", y: "share", fill: "#8800F0", stroke: eb.ink, strokeWidth: 0.5, insetLeft: 6, insetRight: 6,
         tip: true,
         title: d => `${d.period}\n${d.ebike} of ${d.all} recall events (${Math.round(100 * d.share)}%)`
       }),

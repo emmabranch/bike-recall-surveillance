@@ -55,13 +55,13 @@ other_fire_share <- with(filter(events, !is_ebike_related), mean(hazard_group ==
 n_joint <- sum(str_detect(events$countries, " and "))
 
 # Hero background: one stripe per year since 2000, brighter in years with
-# more recall events (both countries combined)
+# more recall events (both countries combined): ink through to bright green
 hero_stripes <- function(events, last_full_year) {
   per_year <- events |>
     filter(recall_year >= 2000, recall_year <= last_full_year) |>
     count(recall_year) |>
     complete(recall_year = 2000:last_full_year, fill = list(n = 0))
-  pal <- scales::col_numeric(c("#14283a", "#30321f", "#6b5f00", "#e3c600", "#ffe94d"),
+  pal <- scales::col_numeric(c("#0d1f05", "#1f4a0a", "#3c8c06", "#5FD505", "#B6F27A"),
                              domain = range(per_year$n))
   rects <- paste0(sprintf('<rect x="%d" y="0" width="1" height="1" fill="%s"/>',
                           seq_len(nrow(per_year)) - 1, pal(per_year$n)),
