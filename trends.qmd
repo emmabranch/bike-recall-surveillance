@@ -42,6 +42,19 @@ shift <- function(var) {
     ungroup()
 }
 comp_shift <- shift("failed_component")
+
+# Change in each part's share between the two periods, with Newcombe 95% CIs
+n_p <- c(early = sum(events_p$period == p_early), late = sum(events_p$period == p_late))
+comp_diff <- function(val) {
+  x1 <- sum(events_p$period == p_early & events_p$failed_component == val)
+  x2 <- sum(events_p$period == p_late  & events_p$failed_component == val)
+  prop_diff(x1, n_p[["early"]], x2, n_p[["late"]])
+}
+diff_txt <- function(val) {
+  d <- comp_diff(val)
+  paste0(pp(d$diff), " percentage points, 95% CI ", pp(d$lower), " to ", pp(d$upper), ", ",
+         sig_word(d$lower, d$upper, null = 0))
+}
 form_shift <- shift("product_form") |> filter(value != "Unclear")
 
 share_of <- function(tab, val, per) {
@@ -84,7 +97,7 @@ tm = ({
   pLate: [].concat(tmeta.pLate)[0],
   p5: [].concat(tmeta.p5)
 })
-periodColors = ["#FF5A36", "#2340FF"]
+periodColors = ["#D194FF", "#8800F0"]   // project lilac (earlier), purple (recent)
 
 dumbbell = (long, height) => {
   const rows = transpose(long);
@@ -115,9 +128,11 @@ dumbbell = (long, height) => {
 }
 ```
 
-## Recalls have not taken off
+## The number of recalls has not changed significantly
 
 A useful first question in surveillance is whether the count itself is changing. For bicycles, the answer is: not much. The US averaged about `r round(r_early)` bicycle recall notices a year in 2000 to 2004, about `r round(r_mid)` a year through the 2010s, and about `r round(r_recent)` a year in 2020 to 2024. Canada, from 2008, runs at a similar or lower level.
+
+As a formal test, a `r trend_us$model` regression of US notices per year from `r trend_us$from` to `r trend_us$to` gives a rate ratio of `r f2(trend_us$rr)` per five years (95% CI `r f2(trend_us$lower)` to `r f2(trend_us$upper)`), which is `r sig_word(trend_us$lower, trend_us$upper)`.
 
 ```{ojs}
 {
@@ -128,7 +143,7 @@ A useful first question in surveillance is whether the count itself is changing.
     marginLeft: 48,
     x: {label: null, tickFormat: "d"},
     y: {label: "Recall notices per year", grid: true},
-    color: {domain: ["United States", "Canada"], range: ["#2340FF", "#E0431B"], legend: true},
+    color: {domain: ["United States", "Canada"], range: ["#8800F0", "#3E9A00"], legend: true},   // project purple; a deeper project green for the line
     marks: [
       Plot.dot(rows, {
         x: "recall_year", y: "n", fill: "country", r: 3.5, fillOpacity: 0.35,
@@ -149,7 +164,7 @@ A useful first question in surveillance is whether the count itself is changing.
 
 A flat count does not mean flat risk. Bike sales, the number of models on the market, and regulators' priorities all changed over this period, and none of them are measured here. What the count does show is that there has been no surge in bicycle recalls overall. The changes are in **what** gets recalled.
 
-## The mix of failed parts is shifting
+## The mix of failed parts has shifted
 
 Comparing `r p_early` with `r p_late`, forks fell from `r pct(share_of(comp_shift, "Fork", p_early))` to `r pct(share_of(comp_shift, "Fork", p_late))` of recall events, and stems and handlebars from `r pct(share_of(comp_shift, "Stem or handlebar", p_early))` to `r pct(share_of(comp_shift, "Stem or handlebar", p_late))`. Accessories rose from `r pct(share_of(comp_shift, "Accessory", p_early))` to `r pct(share_of(comp_shift, "Accessory", p_late))`, and e-bike electrical systems from `r pct(share_of(comp_shift, "E-bike electrical system", p_early))` to `r pct(share_of(comp_shift, "E-bike electrical system", p_late))`.
 
@@ -159,9 +174,16 @@ dumbbell(compShift, 420)
 
 [Each pair of dots shows one failed part's share of all recall events in the two periods. Parts are ordered by their share in the recent period.]{.dash-note}
 
-Forks and stems are still the most recalled structural parts. Their falling share may reflect real improvements in design and testing, but it may equally reflect more recalls of other kinds diluting them. Shares alone cannot separate the two.
+Differences in share between the two periods, with 95% confidence intervals (Newcombe's method):
 
-## E-bikes now make up a real share of recalls
+- **Forks:** `r diff_txt("Fork")`.
+- **Stems and handlebars:** `r diff_txt("Stem or handlebar")`.
+- **Accessories:** `r diff_txt("Accessory")`.
+- **E-bike electrical systems:** `r diff_txt("E-bike electrical system")`.
+
+Forks and stems are still the most recalled structural parts. A falling share may reflect real improvements in design and testing, but it may equally reflect more recalls of other kinds diluting them. Shares alone cannot separate the two.
+
+## E-bikes make up a growing share of recalls
 
 Complete e-bikes went from `r pct(share_of(form_shift, "Complete e-bike", p_early))` of recall events in `r p_early` to `r pct(share_of(form_shift, "Complete e-bike", p_late))` in `r p_late`. Recalls of components sold on their own fell from `r pct(share_of(form_shift, "Component", p_early))` to `r pct(share_of(form_shift, "Component", p_late))`.
 
@@ -182,7 +204,7 @@ For most of this period, bicycle recalls were about falls. Fire and burn hazards
     marginLeft: 48,
     x: {label: null, domain: tm.p5},
     y: {label: "Fire or burn recall events", grid: true},
-    color: {domain: ["Other bicycle products", "E-bike related"], range: ["#2340FF", "#FF5A36"], legend: true},
+    color: {domain: ["Other bicycle products", "E-bike related"], range: ["#8800F0", "#5FD505"], legend: true},
     marks: [
       Plot.barY(rows, {
         x: "period", y: "n", fill: "group", order: ["Other bicycle products", "E-bike related"],

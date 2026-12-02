@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fef6ccb91e75929571548723f7c5a82c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-73f0948f3c1d87b09589e3cfefdc9d85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-fef6ccb91e75929571548723f7c5a82c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4324fe8572b80aa58e69d27eb419c348.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-31c4219636d196352b9531aef760d611.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4324fe8572b80aa58e69d27eb419c348.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -391,7 +391,11 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="signal-detection" class="level2">
 <h2 class="anchored" data-anchor-id="signal-detection">6. Signal detection</h2>
-<p>US notices only. For each series and year from 2005, the expected count is the mean of the five previous years, and Poisson 95th and 99th percentiles set the Watch and Signal thresholds, with a minimum of three recalls. The current year is compared year-to-date. Details are on the <a href="./signals.html">Signals</a> page.</p>
+<p>US notices only. For each series and year from 2005, the expected count is the mean of the five previous years, and Poisson 95th and 99th percentiles set the Watch and Signal thresholds, with a minimum of three recalls. The current year is compared year-to-date. A sensitivity analysis repeats the detection with 3-, 5-, and 7-year baselines and minimum counts of 2, 3, and 4. Details are on the <a href="./signals.html">Signals</a> page.</p>
+</section>
+<section id="a.-statistical-tests" class="level2">
+<h2 class="anchored" data-anchor-id="a.-statistical-tests">6a. Statistical tests</h2>
+<p>Trends in annual counts use negative binomial regression (quasi-Poisson if that does not converge), reported as rate ratios per five years. Changes in the share of each failed part use differences in proportions with Newcombe 95% intervals. The fire hazard comparison uses a prevalence ratio with a log-scale 95% interval. The code is in <code>R/stats_helpers.R</code>.</p>
 </section>
 <section id="data-dictionary" class="level2">
 <h2 class="anchored" data-anchor-id="data-dictionary">7. Data dictionary</h2>

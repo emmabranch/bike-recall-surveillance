@@ -138,7 +138,11 @@ The validation was done by the author, who also wrote the rules. A review by an 
 
 ## 6. Signal detection
 
-US notices only. For each series and year from 2005, the expected count is the mean of the five previous years, and Poisson 95th and 99th percentiles set the Watch and Signal thresholds, with a minimum of three recalls. The current year is compared year-to-date. Details are on the [Signals](signals.qmd) page.
+US notices only. For each series and year from 2005, the expected count is the mean of the five previous years, and Poisson 95th and 99th percentiles set the Watch and Signal thresholds, with a minimum of three recalls. The current year is compared year-to-date. A sensitivity analysis repeats the detection with 3-, 5-, and 7-year baselines and minimum counts of 2, 3, and 4. Details are on the [Signals](signals.qmd) page.
+
+## 6a. Statistical tests
+
+Trends in annual counts use negative binomial regression (quasi-Poisson if that does not converge), reported as rate ratios per five years. Changes in the share of each failed part use differences in proportions with Newcombe 95% intervals. The fire hazard comparison uses a prevalence ratio with a log-scale 95% interval. The code is in `R/stats_helpers.R`.
 
 ## 7. Data dictionary
 

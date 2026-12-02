@@ -24,7 +24,7 @@ cat(hero_stripes(events, last_full_year))
 
 [Portfolio project · R · Quarto · open data]{.eyebrow}
 
-# Bike recalls, read like surveillance data. [Which parts fail, which hazards follow, and what is changing.]{.accent}
+# Bike recall surveillance. [Which parts fail, which hazards follow, and what is changing.]{.accent}
 
 Every bicycle, e-bike, and component recall published by the US Consumer Product Safety Commission and Health Canada, sorted with a written case definition, classified by the part that failed and the hazard it caused, and checked against hand-labelled records.
 
@@ -38,6 +38,7 @@ Every bicycle, e-bike, and component recall published by the US Consumer Product
 
 ```{r stats}
 #| output: asis
+#| column: page
 cat(sprintf('<div class="stat-row lift">
 <div class="stat-box"><span class="num">%s</span> <span class="lab">recall events, %s to %s</span></div>
 <div class="stat-box"><span class="num">%s</span> <span class="lab">involve a fall or crash hazard</span></div>

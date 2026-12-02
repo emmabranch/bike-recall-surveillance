@@ -106,7 +106,59 @@ This is the logic of the historical limits method used in routine notifiable dis
 
 For `r last_full_year` and `r this_year` to date, the flagged series are: `r describe(recent)`.
 
-Across all `r n_tests` series-year comparisons since 2005, `r n_signal` are Signals and `r n_watch` are Watches. With this many comparisons, chance alone would produce a few flags (at most about `r round(n_tests * 0.01)` Signals and `r round(n_tests * 0.04)` Watches at these thresholds), so a single flag is a reason to look closer, not proof of a problem.
+Across all `r n_tests` series-year comparisons since 2005, `r n_signal` are Signals and `r n_watch` are Watches. If no series had changed, chance alone would be expected to produce up to about `r round(n_tests * 0.01)` Signals and `r round(n_tests * 0.04)` Watches across this many comparisons (in practice fewer, because counts are whole numbers and counts below `r min_count` are never flagged). So a single flag is a reason to look closer, not proof of a problem.
+
+## Sensitivity analysis
+
+The five-year baseline and the minimum count of `r min_count` are choices. The detection was re-run with baselines of 3, 5, and 7 years and minimum counts of 2, 3, and 4 (nine combinations), to see which recent flags hold up whatever the settings.
+
+```{r sensitivity}
+assess_with <- function(base_n, min_n) {
+  counts |>
+    group_by(group, name) |>
+    arrange(year, .by_group = TRUE) |>
+    mutate(
+      base_full = map_dbl(year, function(y) mean(full[year >= y - base_n & year <= y - 1])),
+      base_ytd  = map_dbl(year, function(y) mean(ytd[year >= y - base_n & year <= y - 1]))
+    ) |>
+    ungroup() |>
+    filter(year >= 2000 + base_n) |>
+    mutate(
+      observed = if_else(year == this_year, ytd, full),
+      expected = if_else(year == this_year, base_ytd, base_full),
+      status = case_when(
+        observed >= min_n & observed > qpois(0.99, expected) ~ "Signal",
+        observed >= min_n & observed > qpois(0.95, expected) ~ "Watch",
+        TRUE ~ "Expected"),
+      label = if_else(year == this_year, paste0(year, " to date"), as.character(year))
+    )
+}
+grid <- tidyr::expand_grid(base_n = c(3, 5, 7), min_n = c(2, 3, 4))
+sens <- pmap_dfr(grid, function(base_n, min_n) {
+  assess_with(base_n, min_n) |>
+    filter(year >= last_full_year, status != "Expected") |>
+    mutate(base_n = base_n, min_n = min_n)
+})
+sens_tab <- sens |>
+  count(group, name, label, name = "settings_flagged") |>
+  mutate(main = paste(name, label) %in% paste(recent$name, recent$label)) |>
+  arrange(desc(settings_flagged), name)
+```
+
+```{r sensitivity-table}
+#| output: asis
+if (nrow(sens_tab) == 0) {
+  cat("No series is flagged for", last_full_year, "or", this_year, "under any of the nine settings.")
+} else {
+  knitr::kable(
+    sens_tab |> transmute(Series = name, Year = label,
+                          `Flagged in (of 9 settings)` = settings_flagged,
+                          `Flagged in the main analysis` = if_else(main, "Yes", "No")),
+    align = "llrl")
+}
+```
+
+A flag that appears under most settings is robust to these choices. A flag that appears under only one or two depends on how the baseline and minimum count are set, and is weaker evidence.
 
 ## Every series, every year
 
@@ -202,7 +254,7 @@ viewof chosen = Inputs.select(sm.series, {label: "Series", value: "All bicycle r
       Plot.lineY(d, {x: "year", y: "observed", stroke: eb.ink, strokeWidth: 2}),
       Plot.dot(d, {
         x: "year", y: "observed", r: d => d.status === "Expected" ? 3.5 : 6,
-        fill: d => d.status === "Signal" ? "#A3241A" : d.status === "Watch" ? "#FFC73A" : eb.ink,
+        fill: d => d.status === "Signal" ? "#8800F0" : d.status === "Watch" ? "#D194FF" : eb.ink,
         stroke: "#ffffff", strokeWidth: 1.5,
         tip: true,
         title: d => `${d.year}: ${d.observed} observed, ${fmt1(d.expected)} expected\nWatch above ${d.limit95}, Signal above ${d.limit99}\n${d.status}`

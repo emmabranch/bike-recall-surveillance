@@ -1,6 +1,6 @@
 ---
 title: "E-bikes"
-subtitle: "The fastest-changing part of bicycle recalls, and the one regulators are now catching up with."
+subtitle: "The fastest-changing part of bicycle recalls, and the subject of recent regulatory proposals."
 ---
 
 ```{r setup}
@@ -66,7 +66,7 @@ em = ({
   hazards: [].concat(emeta.hazards),
   p5: [].concat(emeta.p5)
 })
-hazardColors = ebCatFill.slice(0, 4)   // cobalt, tomato, sunflower, kelp
+hazardColors = ["#8800F0", "#5FD505", "#D194FF", "#C9C1B3"]   // project purple, green, lilac, and warm grey for Other
 milestones = [
   {x: 2021.09, label: "1"},
   {x: 2024.20, label: "2"},
@@ -77,6 +77,8 @@ milestones = [
 ## From rare to routine
 
 The first e-bike recall in these records is from `r first_eb`. For most of the next two decades there were a handful a year at most, and many years had none. Since 2022 e-bike recalls have appeared every year, and `r last_full_year` had more than any year before it. In total, `r n_eb` recall events involve e-bikes, e-bike batteries and chargers, or parts recalled from e-bikes.
+
+As a formal test, a `r trend_eb$model` regression of e-bike recall events per year from `r trend_eb$from` to `r trend_eb$to` gives a rate ratio of `r f2(trend_eb$rr)` per five years (95% CI `r f2(trend_eb$lower)` to `r f2(trend_eb$upper)`), which is `r sig_word(trend_eb$lower, trend_eb$upper)`.
 
 ```{ojs}
 {
@@ -157,7 +159,7 @@ E-bikes inherit every failure a conventional bike can have, and add one of their
     marginRight: 20,
     x: {label: "Share of recall events in each group", tickFormat: "%", grid: true},
     y: {label: null, domain: cats},
-    color: {domain: groups, range: ["#2340FF", "#FF5A36"], legend: true},
+    color: {domain: groups, range: ["#8800F0", "#5FD505"], legend: true},
     marks: [
       Plot.ruleY(pairs, {y: "value", x1: "a", x2: "b", stroke: eb.context, strokeWidth: 2}),
       Plot.dot(rows, {
@@ -175,11 +177,11 @@ E-bikes inherit every failure a conventional bike can have, and add one of their
 
 ## Battery fires
 
-`r pct(ebike_fire_share)` of e-bike recall events involve a fire or burn hazard, against `r pct(other_fire_share)` of other bicycle recalls. A battery fire is a different kind of hazard from a broken fork: it can start while the bike is charging indoors and unattended, and it can harm people who were never riding.
+`r pct(ebike_fire_share)` of e-bike recall events involve a fire or burn hazard, against `r pct(other_fire_share)` of other bicycle recalls (prevalence ratio `r f1(fire_pr$pr)`, 95% CI `r f1(fire_pr$lower)` to `r f1(fire_pr$upper)`). A battery fire is a different kind of hazard from a broken fork: it can start while the bike is charging indoors and unattended, and it can harm people who were never riding.
 
-There is also a pattern in who is recalling. Of the `r n_fire_recent` e-bike fire recalls since 2022, `r n_fire_channel` name a distributor or an online marketplace in the notice rather than a bicycle brand. That fits a wider concern about lower-cost e-bikes sold directly online, but the number is small, and recalls only capture firms that cooperate with a regulator.
+There is also a pattern in who is recalling. Of the `r n_fire_recent` e-bike fire recalls since 2022, `r n_fire_channel` name a distributor or an online marketplace in the notice rather than a bicycle brand. The number is small, and recalls only capture firms that cooperate with a regulator.
 
-## Regulators are catching up
+## Regulatory milestones
 
 1. **February 2021, Canada.** Transport Canada repealed the federal definition of a power-assisted bicycle in the Motor Vehicle Safety Regulations. Since then, e-bikes have sat between federal vehicle rules, consumer product law, and provincial road rules, which may affect how e-bike problems reach Health Canada. ([Transport Canada](https://tc.canada.ca/en/road-transportation/importing-vehicle/importing-non-regulated-vehicles))
 2. **March 2024, United States.** CPSC published an advance notice of proposed rulemaking on e-bikes, the first step towards mandatory e-bike safety requirements. ([Federal Register](https://www.govinfo.gov/content/pkg/FR-2024-03-15/html/2024-05472.htm))

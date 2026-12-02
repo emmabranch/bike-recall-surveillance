@@ -13,7 +13,8 @@ Every bicycle, e-bike, and bicycle component recall published by the US Consumer
 - **Links joint recalls** announced in both countries (exact web address, then date and name similarity, then manual review), so each recall counts once.
 - **Classifies** each recall by what was recalled, the part that failed, and the hazard, using transparent rules kept in CSV files, and extracts incidents, injuries, units, and country of manufacture from the text.
 - **Validates** the rules against 100 hand-labelled records (development) and 40 held-back records (holdout), reporting accuracy, Cohen's kappa, PPV, NPV, and weighted sensitivity and specificity with bootstrap intervals.
-- **Detects signals** with a historical limits approach: each year's count against a Poisson threshold from the previous five years, with year-to-date comparison for the current year.
+- **Detects signals** with a historical limits approach: each year's count against a Poisson threshold from the previous five years, with year-to-date comparison for the current year, plus a sensitivity analysis of the baseline length and minimum count.
+- **Tests the main patterns:** negative binomial trend tests for recall counts, Newcombe intervals for changes in the mix of failed parts, and a prevalence ratio for fire hazards on e-bikes.
 - Presents it all as a seven-page Quarto website: overview, trends, e-bikes, signals, an interactive dashboard (Observable JS, no server), caveats, and methods.
 - Publishes a documented dataset (CSV and Parquet) with a data dictionary.
 

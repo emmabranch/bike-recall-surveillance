@@ -7,6 +7,7 @@ library(readr)
 library(tidyr)
 library(stringr)
 library(here)
+source(here("R", "stats_helpers.R"))
 
 recalls <- read_csv(here("data", "bike_recalls.csv"),
                     col_types = cols(linked_cpsc_id = col_character(), .default = col_guess()),
@@ -53,6 +54,27 @@ ebike_fire_share <- with(filter(events, is_ebike_related), mean(hazard_group == 
 other_fire_share <- with(filter(events, !is_ebike_related), mean(hazard_group == "Fire or burn"))
 
 n_joint <- sum(str_detect(events$countries, " and "))
+
+# Statistical tests quoted in the page text (helpers in R/stats_helpers.R)
+# Trend in US recall notices per year, full years from 2000
+us_yearly <- trend |>
+  filter(country == "United States", recall_year < this_year) |>
+  count(recall_year) |>
+  complete(recall_year = 2000:last_full_year, fill = list(n = 0))
+trend_us <- count_trend(us_yearly$recall_year, us_yearly$n)
+
+# Trend in e-bike related recall events per year, full years from 2000
+eb_yearly <- events |>
+  filter(is_ebike_related, recall_year < this_year) |>
+  count(recall_year) |>
+  complete(recall_year = 2000:last_full_year, fill = list(n = 0))
+trend_eb <- count_trend(eb_yearly$recall_year, eb_yearly$n)
+
+# Fire or burn hazard: e-bike related vs other recall events
+fire_pr <- prev_ratio(sum(events$is_ebike_related & events$hazard_group == "Fire or burn"),
+                      sum(events$is_ebike_related),
+                      sum(!events$is_ebike_related & events$hazard_group == "Fire or burn"),
+                      sum(!events$is_ebike_related))
 
 # Hero background: one stripe per year since 2000, brighter in years with
 # more recall events (both countries combined): ink through to bright green

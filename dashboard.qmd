@@ -52,7 +52,7 @@ lastUpdated = [].concat(meta.lastUpdated)[0]
 forms = [].concat(meta.forms)
 components = [].concat(meta.components)
 hazards = [].concat(meta.hazards)
-hazardColors = ebCatFill.slice(0, 4)   // cobalt, tomato, sunflower, kelp
+hazardColors = ["#8800F0", "#5FD505", "#D194FF", "#C9C1B3"]   // project purple, green, lilac, and warm grey for Other
 fmtN = d3.format(",")
 
 // Set a filter control from code (used by the heatmap and the reset button)
@@ -319,7 +319,7 @@ html`<p class="dash-note">${measure} per year since 2008, when Canadian records 
 ```{ojs}
 {
   const cats = ["US only", "Joint (both countries)", "Canada only"];
-  const catColors = ["#2340FF", "#B9A4FF", "#FF5A36"];   // US cobalt, joint lilac, Canada tomato
+  const catColors = ["#8800F0", "#D194FF", "#5FD505"];   // US purple, joint lilac, Canada green (project colours)
   const yrs = d3.range(Math.max(lo, 2008), hi + 1);
   if (!yrs.length) return html`<p class="dash-note">Choose years from 2008 onward to compare the two countries.</p>`;
   const cat = d => {
