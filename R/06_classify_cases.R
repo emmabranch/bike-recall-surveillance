@@ -3,6 +3,7 @@
 # v1.3: e-bike flag ignores "non-electric"; batteries without e-bike context are
 #       accessories (e.g. light batteries); accessories made for e-bikes (racks)
 #       are not counted as e-bike related; "connector" alone is not electrical.
+# v1.4: "e-bicycle" (Health Canada wording) now counts as an e-bike term.
 # Purpose: classify each case by product form, failed component, and hazard;
 # extract incidents, injuries, deaths, units, origin, remedy; flag possible e-motos.
 # Reads:  data-interim/candidates_with_status.csv
@@ -57,7 +58,7 @@ hazard_rules <- tribble(
   "electrical_shock",  "Other",         "\\b(electric(al)? shock|shock hazard|electrocut\\w*)\\b"
 )
 
-ebike_pat <- paste0("\\b(e-?bikes?|ebikes?|electric (bicycles?|bikes?|tricycles?|trikes?|cargo bikes?)|",
+ebike_pat <- paste0("\\b(e-?bikes?|ebikes?|e-bicycles?|electric (bicycles?|bikes?|tricycles?|trikes?|cargo bikes?)|",
                     "e-?trikes?|pedal[- ]assist(ed)?|pedelecs?|power[- ]assisted bicycles?|",
                     "electric[- ]assist|motori[sz]ed bicycles?)\\b")
 
