@@ -158,3 +158,9 @@ body:has(.hero-full) #title-block-header { display: none; }
   box-shadow: 3px 3px 0 #111111; font-weight: 700; padding: 0.35rem 0.9rem; cursor: pointer;
 }
 .panel-sidebar form button:hover, .panel-sidebar form button:focus-visible { background: #5FD505; color: #111111; }
+
+// Dashboard on phones: every panel spans the full width, so the 24-column
+// grid's gaps only push the sidebar and panels past the screen edge
+@media (max-width: 575.98px) {
+  .panel-grid { column-gap: 0; }
+}
