@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-caf88d5405888202ca95edfd1f403e29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fd71b8d9264328d8005e1a503c86ce2f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-caf88d5405888202ca95edfd1f403e29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d5a9e2c8aa74dbc746691b7594ed096a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9a71e2442b26608438a4912fcc54a479.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d5a9e2c8aa74dbc746691b7594ed096a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -208,7 +208,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Data were downloaded in November 2026. Records up to 12 November 2026 are included.</p>
+<p>Data were downloaded in November 2026. Records up to 10 December 2026 are included.</p>
 </section>
 <section id="case-definition" class="level2">
 <h2 class="anchored" data-anchor-id="case-definition">2. Case definition</h2>
@@ -406,7 +406,7 @@ ul.task-list li input[type="checkbox"] {
 <colgroup>
 <col style="width: 7%">
 <col style="width: 3%">
-<col style="width: 84%">
+<col style="width: 85%">
 <col style="width: 3%">
 </colgroup>
 <thead>
@@ -485,132 +485,138 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">100.0</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><code>review_status</code></td>
+<td style="text-align: left;">character</td>
+<td style="text-align: left;">Review state: ‘v1.3 release’ (in the v1.3 release, classified by the validated rules, unchanged since), ‘reviewed’ (checked by hand after release, see methods/review_log.csv), or ‘auto-classified, not hand-reviewed’ (added or changed after release and not yet checked).</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><code>product_form</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">What was recalled: Complete bicycle, Complete e-bike, Component, Accessory, E-bike battery, charger, or power part, or Unclear.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>is_ebike_related</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">TRUE if the recalled product is an e-bike (including recalls that mix regular and electric bikes), an e-bike battery, charger, or power part, or a component recalled from e-bikes. Accessories made for e-bikes, such as e-bike racks, are not counted.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>possible_emoto</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">TRUE if e-bike related and the text describes no pedals, a throttle-only design, a speed above 28 mph or 32 km/h, or power above 750 W (US) or 500 W (Canada). Rarely triggered: notices seldom state these specifications.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>emoto_evidence</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">Text evidence behind possible_emoto.</td>
 <td style="text-align: right;">0.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>failed_component</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">The part whose failure creates the hazard. For part-only recalls, the recalled part. Compliance problems with no failing part (for example lead paint) are Other or unclear.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>components_mentioned</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">All component category IDs mentioned in the product name or hazard text, separated by semicolons.</td>
-<td style="text-align: right;">96.2</td>
+<td style="text-align: right;">96.4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>hazard_group</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Main injury mechanism: Fall or crash, Fire or burn, Laceration, or Other.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>hazard_detail</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Detailed hazard: fall_crash, fire_burn, laceration, entrapment_pinch, choking_ingestion, chemical_lead, electrical_shock, or other_injury.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>hazards_mentioned</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">All hazard categories mentioned in the title, issue, or hazard text, separated by semicolons.</td>
-<td style="text-align: right;">90.4</td>
+<td style="text-align: right;">90.8</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>incidents_reported</code></td>
 <td style="text-align: left;">numeric</td>
 <td style="text-align: left;">Number of incidents, reports, complaints, or claims stated in the notice, as reported by the firm or regulator. Extracted from text. NA if no number is stated. Health Canada counts usually refer to Canada only.</td>
-<td style="text-align: right;">84.2</td>
+<td style="text-align: right;">84.7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>injuries_reported</code></td>
 <td style="text-align: left;">numeric</td>
 <td style="text-align: left;">Number of injuries stated in the notice. Extracted from text. NA if no number is stated. 0 where the notice says no injuries were reported.</td>
-<td style="text-align: right;">66.2</td>
+<td style="text-align: right;">66.7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>death_mentioned</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">TRUE if the incident text mentions a death, after removing standard ‘serious injury or death’ risk wording. Review before use: may still reflect risk language rather than reported deaths.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>deaths_reported</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">Number of deaths, where stated as a number.</td>
 <td style="text-align: right;">0.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>units_recalled</code></td>
 <td style="text-align: left;">numeric</td>
 <td style="text-align: left;">Number of units recalled or sold, parsed from units_text (first number stated). CPSC figures are usually US units. Health Canada figures are units sold in Canada.</td>
-<td style="text-align: right;">91.5</td>
+<td style="text-align: right;">91.9</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>units_text</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Units text as published.</td>
-<td style="text-align: right;">91.8</td>
+<td style="text-align: right;">92.2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>remedy_us</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">CPSC remedy options (for example Refund, Repair, Replace). Not available for Health Canada notices.</td>
-<td style="text-align: right;">39.4</td>
+<td style="text-align: right;">39.5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>origin_primary</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">First country of manufacture named in the notice.</td>
-<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">86.4</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>origin_countries</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">All countries of manufacture named, separated by semicolons.</td>
-<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">86.4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>linked_cpsc_id</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">For Health Canada notices linked to a CPSC notice, the CPSC recall number.</td>
-<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">12.7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>link_method</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">How a Health Canada notice was linked to CPSC: url, date_and_name, or manual. NA if not linked.</td>
-<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">12.7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>hazard_text</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Hazard description from the notice (CPSC Hazards field, or the Health Canada ‘Hazard identified’ or ‘Issue’ section).</td>
 <td style="text-align: right;">99.4</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>description_text</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Product description from the notice.</td>
