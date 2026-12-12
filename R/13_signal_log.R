@@ -15,7 +15,11 @@
 # The log is keyed on data_to, the date of the latest notice. Rerunning with
 # the same data replaces that update's rows rather than adding duplicates.
 #
-# Caution: each row reflects the data as published on that date. Regulators
+# log_type is "live" for rows written by this script at an update, and
+# "retrospective" for the month-end rows added once by
+# R/signal_log_backfill.R (recomputed later, not recorded at the time).
+#
+# Caution: each live row reflects the data as published on that date. Regulators
 # sometimes revise old notices, so rerunning the method later on newer data
 # can give slightly different results for the same period.
 
@@ -51,6 +55,7 @@ this_update <- assess |>
   transmute(
     data_to   = data_to,
     logged_on = Sys.Date(),
+    log_type  = "live",
     group,
     series    = name,
     year,
@@ -71,9 +76,16 @@ log_types <- cols(data_to = col_date(), logged_on = col_date(),
                   limit99 = col_integer(), .default = col_character())
 
 old_log <- if (file.exists(log_path)) read_csv(log_path, col_types = log_types) else NULL
+# Rows from before log_type existed were all live updates
+if (!is.null(old_log)) {
+  if (!"log_type" %in% names(old_log)) old_log$log_type <- NA_character_
+  old_log <- mutate(old_log, log_type = coalesce(log_type, "live"))
+}
 
 previous_update <- if (!is.null(old_log)) {
-  old_log |> filter(data_to < !!data_to) |> filter(data_to == max(data_to))
+  old_log |>
+    filter(log_type == "live", data_to < !!data_to) |>
+    filter(data_to == max(data_to))
 } else {
   NULL
 }

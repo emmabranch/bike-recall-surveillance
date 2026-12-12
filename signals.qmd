@@ -63,6 +63,142 @@ For `r sig_prev` and `r sig_year` to date, the flagged series are: `r describe(r
 
 Across all `r n_tests` series-year comparisons since 2005, `r n_signal` are Signals and `r n_watch` are Watches. If no series had changed, chance alone would be expected to produce up to about `r round(n_tests * 0.01)` Signals and `r round(n_tests * 0.04)` Watches across this many comparisons (in practice fewer, because counts are whole numbers and counts below `r min_count` are never flagged). So a single flag is a reason to look closer, not proof of a problem.
 
+## Monitoring history
+
+```{r monitoring-log}
+# The signal log (data/signal_log.csv) holds each series' status at every
+# data update ("live" rows, written by R/13_signal_log.R) and at month ends
+# before live updates began ("retrospective" rows, recomputed once by
+# R/signal_log_backfill.R). The history below shows the year-to-date status.
+slog <- read_csv(here("data", "signal_log.csv"), show_col_types = FALSE)
+
+live_runs <- slog |> filter(log_type == "live") |> distinct(data_to, logged_on) |>
+  arrange(desc(data_to))
+latest    <- live_runs[1, ]
+first_live <- min(live_runs$data_to)
+
+log_ytd <- slog |>
+  filter(year == as.integer(format(data_to, "%Y"))) |>
+  mutate(month = format(data_to, "%Y-%m"))
+
+# Series flagged at least once in the history, in the order used elsewhere
+ever_flagged <- series_defs$name[series_defs$name %in%
+                                   log_ytd$series[log_ytd$status != "Expected"]]
+
+latest_flags <- slog |> filter(data_to == latest$data_to, status != "Expected")
+
+ojs_define(
+  hist = log_ytd |>
+    filter(series %in% ever_flagged) |>
+    select(month, data_to, log_type, series, period, observed, expected, status),
+  hmeta = list(series = ever_flagged)
+)
+```
+
+```{r latest-box}
+#| output: asis
+flag_text <- if (nrow(latest_flags) == 0) {
+  "no series"
+} else {
+  paste0(latest_flags$series, " (", latest_flags$status, ", ", latest_flags$period, ")",
+         collapse = "; ")
+}
+change_text <- if (nrow(live_runs) < 2) {
+  paste0("This is the first live update. Months before ", format(first_live, "%B %Y"),
+         " in the chart below are retrospective.")
+} else {
+  prev <- slog |> filter(data_to == live_runs$data_to[2])
+  now  <- slog |> filter(data_to == latest$data_to)
+  both <- full_join(select(prev, series, year, before = status),
+                    select(now, series, year, period, after = status),
+                    by = c("series", "year"))
+  newly <- both |> filter(after != "Expected", coalesce(before, "Expected") != after)
+  ended <- both |> filter(before != "Expected", coalesce(after, "Expected") == "Expected")
+  paste0("Since the previous update (notices to ", format(live_runs$data_to[2], "%d %B %Y"), "): ",
+         if (nrow(newly) == 0) "no new flags" else
+           paste0("new or changed flags for ", paste0(newly$series, " (", newly$after, ", ", newly$period, ")", collapse = "; ")),
+         ", and ",
+         if (nrow(ended) == 0) "no flags ended" else
+           paste0("flags ended for ", paste0(ended$series, " (", ended$year, ")", collapse = "; ")),
+         ".")
+}
+cat("::: {.caveat-box}\n",
+    "**Latest update.** US notices to ", format(latest$data_to, "%d %B %Y"),
+    ", checked on ", format(latest$logged_on, "%d %B %Y"), ". Flagged: ", flag_text, ". ",
+    change_text, "\n:::\n", sep = "")
+```
+
+Each column is a month. A cell shows whether that series was flagged year-to-date at the end of the month: `r format(first_live, "%B %Y")` onward from live updates, earlier months recomputed from the current data. Only series flagged at least once are shown.
+
+```{ojs}
+//| output: false
+hrows = transpose(hist)
+hseries = [].concat(hmeta.series)
+hmonths = [...new Set(hrows.map(d => d.month))].sort()
+```
+
+```{ojs}
+{
+  // Series names sit in a fixed column on the left; the month cells scroll
+  // sideways in their own box, starting at the latest month. Cells fill the
+  // column on wide screens and keep a readable minimum size on phones.
+  const labelW = width < 500 ? 178 : 190;
+  const cellW = Math.max(16, Math.min(26, (Math.min(width, 900) - labelW) / hmonths.length));
+  const h = 40 + 26 * hseries.length;
+  const shared = {height: h, marginTop: 10, marginBottom: 40, padding: 0.08,
+                  y: {domain: hseries, label: null, type: "band"}};
+
+  const labels = ebPlot(Plot, {
+    ...shared,
+    width: labelW,
+    marginLeft: labelW - 4,
+    marginRight: 0,
+    x: {axis: null},
+    marks: [Plot.axisY({tickSize: 0})]
+  });
+
+  const cells = ebPlot(Plot, {
+    ...shared,
+    width: cellW * hmonths.length + 22,
+    marginLeft: 14,
+    marginRight: 8,
+    x: {domain: hmonths, label: null,
+        tickFormat: m => m.endsWith("-01") ? m.slice(0, 4) : (m.endsWith("-07") ? "Jul" : "")},
+    y: {domain: hseries, label: null, type: "band", axis: null},
+    marks: [
+      Plot.cell(hrows, {
+        x: "month", y: "series",
+        fill: d => d.status === "Signal" ? "#8800F0" : d.status === "Watch" ? "#D194FF" : "#FFFFFF",
+        stroke: d => d.log_type === "live" ? eb.ink : eb.grid,
+        strokeWidth: d => d.log_type === "live" ? 2 : 1,
+        tip: true,
+        title: d => `${d.series}, ${d.period} (to ${d.data_to})\n${d.observed} observed, ${fmt1(d.expected)} expected\n${d.status}${d.log_type === "live" ? "" : " (retrospective)"}`
+      }),
+      Plot.text(hrows.filter(d => d.status !== "Expected"), {
+        x: "month", y: "series",
+        text: d => d.status === "Signal" ? "▲" : "△",
+        fill: d => d.status === "Signal" ? "#FFFFFF" : eb.ink,
+        fontSize: 11
+      })
+    ]
+  });
+
+  // Keep both parts at full size (no shrinking to fit)
+  labels.style.maxWidth = "none";
+  cells.style.maxWidth = "none";
+  const scroller = html`<div class="sig-wrap" style="flex: 1 1 auto; min-width: 0;"></div>`;
+  scroller.append(cells);
+  const wrap = html`<div class="dash-chart" style="display: flex; align-items: flex-start;"></div>`;
+  wrap.append(labels, scroller);
+  requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
+  return wrap;
+}
+```
+
+```{ojs}
+html`<p class="dash-note"><span class="sig-key sig-watch">△ Watch</span> <span class="sig-key sig-signal">▲ Signal</span> White: not flagged. Cells with a heavy outline are live updates; the rest are retrospective. Hover for counts, and scroll sideways for earlier months.</p>`
+```
+
 ## Sensitivity analysis
 
 The five-year baseline and the minimum count of `r min_count` are choices. The detection was re-run with baselines of 3, 5, and 7 years and minimum counts of 2, 3, and 4 (nine combinations), to see which recent flags hold up whatever the settings.
@@ -205,7 +341,7 @@ viewof chosen = Inputs.select(sm.series, {label: "Series", value: "All bicycle r
 ```
 
 ```{ojs}
-html`<p class="dash-note">Dark line and dots: observed. Grey line: expected (five-year average). Dashed line: Watch threshold. Shaded area: up to the Signal threshold. Larger amber or red dots are Watches and Signals. The year-to-date figure for ${sm.thisYear} is in the table above, not on this chart, because it covers only part of a year.</p>`
+html`<p class="dash-note">Dark line and dots: observed. Grey line: expected (five-year average). Dashed line: Watch threshold. Shaded area: up to the Signal threshold. Larger light purple and purple dots are Watches and Signals. The year-to-date figure for ${sm.thisYear} is in the table above, not on this chart, because it covers only part of a year.</p>`
 ```
 
 ::: {.caveat-box}
