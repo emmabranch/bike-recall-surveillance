@@ -1,0 +1,70 @@
+# Monthly data update
+#
+# On the 3rd of each month (and on demand), re-download the US CPSC and
+# Health Canada recall data, rerun the pipeline (R/run_update.R), render the
+# site, and open a pull request with the changes. Nothing is pushed to main:
+# the site only changes when the pull request is reviewed and merged.
+#
+# The pull request description is the change report: record counts before
+# and after, new and removed notices, changed classifications, the review
+# queue, and signal changes. Notices added since the v1.3 release stay
+# "auto-classified, not hand-reviewed" until they are added to
+# methods/review_log.csv.
+#
+# Uses only public data URLs. No secrets are needed.
+
+name: Monthly data update
+
+on:
+  schedule:
+    - cron: "0 14 3 * *"   # 14:00 UTC on the 3rd of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up R (version from renv.lock)
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: renv
+          use-public-rspm: true
+
+      - name: Install R packages from renv.lock
+        uses: r-lib/actions/setup-renv@v2
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
+
+      - name: Download data and rerun the pipeline
+        run: Rscript R/run_update.R
+
+      - name: Render the site
+        run: quarto render
+
+      - name: Name this month's update
+        id: month
+        run: echo "label=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: auto/monthly-update
+          delete-branch: true
+          title: "Monthly data update, ${{ steps.month.outputs.label }}"
+          commit-message: "Monthly data update, ${{ steps.month.outputs.label }}"
+          body-path: data-interim/change_report.md

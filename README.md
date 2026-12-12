@@ -1,5 +1,7 @@
 # Bike recall surveillance: bicycle, e-bike, and component recalls in the US and Canada
 
+[![Monthly data update](https://github.com/emmabranch/bike-recall-surveillance/actions/workflows/monthly-update.yml/badge.svg)](https://github.com/emmabranch/bike-recall-surveillance/actions/workflows/monthly-update.yml)
+
 Every bicycle, e-bike, and bicycle component recall published by the US Consumer Product Safety Commission and Health Canada, sorted with a written case definition, classified by the part that failed and the hazard it caused, checked against hand-labelled records, and analysed with public health surveillance methods.
 
 **Live site:** [emmabranch.github.io/bike-recall-surveillance](https://emmabranch.github.io/bike-recall-surveillance/) | **Code:** this repository | **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
