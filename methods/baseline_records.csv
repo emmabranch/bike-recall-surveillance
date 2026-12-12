@@ -1,0 +1,635 @@
+record_id,release,event_id,case_status,product_form,is_ebike_related,failed_component,hazard_group
+CA-RA-14913,v1.3,EV-CA-RA-14913,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-14965,v1.3,EV-CA-RA-14965,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-14971,v1.3,EV-CA-RA-14971,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-15035,v1.3,EV-CA-RA-15035,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-15556,v1.3,EV-CA-RA-15556,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-15828,v1.3,EV-CA-RA-15828,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-15839,v1.3,EV-CA-RA-15839,confirmed,Component,FALSE,Frame,Fall or crash
+CA-RA-23179,v1.3,EV-CA-RA-23179,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-26405,v1.3,EV-CA-RA-26405,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-26751,v1.3,EV-CA-RA-26751,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-26801,v1.3,EV-US-13181,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-31815,v1.3,EV-CA-RA-31815,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-34293,v1.3,EV-CA-RA-34293,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-35753,v1.3,EV-US-13289,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-37239,v1.3,EV-US-14063,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-37429,v1.3,EV-CA-RA-37429,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+CA-RA-37445,v1.3,EV-CA-RA-37445,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-37861,v1.3,EV-US-14079,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-37863,v1.3,EV-US-14099,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+CA-RA-38239,v1.3,EV-US-14130,confirmed,Complete e-bike,TRUE,Fork,Fall or crash
+CA-RA-39155,v1.3,EV-US-14159,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-39529,v1.3,EV-CA-RA-39529,confirmed,Unclear,FALSE,Brakes,Fall or crash
+CA-RA-39775,v1.3,EV-CA-RA-39775,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-40225,v1.3,EV-US-14213,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-40617,v1.3,EV-CA-RA-40617,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-40959,v1.3,EV-CA-RA-40959,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-40963,v1.3,EV-CA-RA-40963,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-41973,v1.3,EV-US-15013,confirmed,Unclear,FALSE,Frame,Fall or crash
+CA-RA-42015,v1.3,EV-CA-RA-42015,confirmed,Unclear,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-42941,v1.3,EV-CA-RA-42941,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-43613,v1.3,EV-US-15076,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-500001488,v1.3,EV-CA-RA-500001488,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-500001634,v1.3,EV-CA-RA-500001634,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-500001636,v1.3,EV-CA-RA-500001636,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-500001707,v1.3,EV-CA-RA-500001707,confirmed,Complete bicycle,FALSE,Other or unclear,Other
+CA-RA-500001734,v1.3,EV-CA-RA-500001734,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-500001748,v1.3,EV-CA-RA-500001748,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-500001759,v1.3,EV-CA-RA-500001759,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-500001869,v1.3,EV-CA-RA-500001869,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-500001894,v1.3,EV-CA-RA-500001894,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-500001914,v1.3,EV-CA-RA-500001914,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-500001919,v1.3,EV-CA-RA-500001919,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-500001933,v1.3,EV-CA-RA-500001933,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-500001958,v1.3,EV-CA-RA-500001958,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-500002009,v1.3,EV-CA-RA-500002009,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-500002011,v1.3,EV-CA-RA-500002011,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-500002012,v1.3,EV-CA-RA-500002012,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-500002013,v1.3,EV-CA-RA-500002013,confirmed,Component,FALSE,Frame,Fall or crash
+CA-RA-500002089,v1.3,EV-CA-RA-500002089,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-500002105,v1.3,EV-CA-RA-500002105,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-500002118,v1.3,EV-CA-RA-500002118,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+CA-RA-500002122,v1.3,EV-CA-RA-500002122,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-500002124,v1.3,EV-CA-RA-500002124,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-500002278,v1.3,EV-CA-RA-500002278,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-500002343,v1.3,EV-CA-RA-500002343,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-500002476,v1.3,EV-CA-RA-500002476,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-500002535,v1.3,EV-CA-RA-500002535,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-500002549,v1.3,EV-US-11734,confirmed,Accessory,FALSE,Accessory,Fire or burn
+CA-RA-500002669,v1.3,EV-CA-RA-500002669,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+CA-RA-500002676,v1.3,EV-US-12024,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+CA-RA-500002719,v1.3,EV-CA-RA-500002719,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+CA-RA-500002748,v1.3,EV-CA-RA-500002748,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-500002756,v1.3,EV-US-12113,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-500002760,v1.3,EV-US-12125,confirmed,Unclear,FALSE,Brakes,Fall or crash
+CA-RA-500002786,v1.3,EV-CA-RA-500002786,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-500002800,v1.3,EV-CA-RA-500002800,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-500002808,v1.3,EV-CA-RA-500002808,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-500002809,v1.3,EV-CA-RA-500002809,confirmed,Component,FALSE,Saddle or seatpost,Laceration
+CA-RA-500002819,v1.3,EV-CA-RA-500002819,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-52457,v1.3,EV-CA-RA-52457,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-52695,v1.3,EV-US-15104,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-52869,v1.3,EV-US-15110,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-53009,v1.3,EV-US-15118,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-53145,v1.3,EV-CA-RA-53145,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+CA-RA-53305,v1.3,EV-CA-RA-53305,confirmed,"E-bike battery, charger, or power part",TRUE,E-bike electrical system,Fire or burn
+CA-RA-53783,v1.3,EV-US-15166,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+CA-RA-53872,v1.3,EV-US-15169,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-54154,v1.3,EV-CA-RA-54154,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-54155,v1.3,EV-CA-RA-54155,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-54206,v1.3,EV-US-15184,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-54720,v1.3,EV-CA-RA-54720,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-54850,v1.3,EV-US-15231,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-54910,v1.3,EV-US-15253,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-54950,v1.3,EV-CA-RA-54950,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+CA-RA-55040,v1.3,EV-CA-RA-55040,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-55086,v1.3,EV-US-16023,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-55492,v1.3,EV-CA-RA-55492,confirmed,Unclear,FALSE,Stem or handlebar,Other
+CA-RA-56056,v1.3,EV-CA-RA-56056,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-56284,v1.3,EV-CA-RA-56284,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-56366,v1.3,EV-CA-RA-56366,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+CA-RA-56714,v1.3,EV-US-16723,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Laceration
+CA-RA-57544,v1.3,EV-US-16122,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-57978,v1.3,EV-CA-RA-57978,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-58056,v1.3,EV-CA-RA-58056,probable,Accessory,FALSE,Accessory,Fire or burn
+CA-RA-58474,v1.3,EV-CA-RA-58474,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-58476,v1.3,EV-US-16166,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+CA-RA-58564,v1.3,EV-US-16176,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-58990,v1.3,EV-CA-RA-58990,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-59438,v1.3,EV-CA-RA-59438,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-59454,v1.3,EV-US-16229,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-60178,v1.3,EV-CA-RA-60178,confirmed,Accessory,FALSE,Accessory,Other
+CA-RA-60774,v1.3,EV-US-17022,confirmed,Unclear,FALSE,Frame,Fall or crash
+CA-RA-60792,v1.3,EV-US-17025,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-61136,v1.3,EV-CA-RA-61136,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-61450,v1.3,EV-CA-RA-61450,probable,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-61513,v1.3,EV-US-20190,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-61806,v1.3,EV-US-17070,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+CA-RA-62714,v1.3,EV-US-17114,confirmed,Complete e-bike,TRUE,Fork,Fall or crash
+CA-RA-62822,v1.3,EV-US-17126,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-62876,v1.3,EV-CA-RA-62876,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-63218,v1.3,EV-US-17147,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-63246,v1.3,EV-US-17152,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-63452,v1.3,EV-CA-RA-63452,probable,Unclear,FALSE,Stem or handlebar,Fall or crash
+CA-RA-64494,v1.3,EV-US-22209,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-64551,v1.3,EV-US-22222,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-64926,v1.3,EV-US-18025,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-65240,v1.3,EV-CA-RA-65240,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-65472,v1.3,EV-US-18069,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+CA-RA-65474,v1.3,EV-US-18074,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-65996,v1.3,EV-CA-RA-65996,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-66516,v1.3,EV-CA-RA-66516,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-66834,v1.3,EV-US-18166,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-66912,v1.3,EV-CA-RA-66912,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-67208,v1.3,EV-CA-RA-67208,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-67212,v1.3,EV-US-18193,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-67536,v1.3,EV-CA-RA-67536,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-67538,v1.3,EV-CA-RA-67538,confirmed,"E-bike battery, charger, or power part",TRUE,E-bike electrical system,Fall or crash
+CA-RA-67890,v1.3,EV-CA-RA-67890,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-68148,v1.3,EV-US-19040,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-68814,v1.3,EV-CA-RA-68814,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-68862,v1.3,EV-CA-RA-68862,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-69999,v1.3,EV-CA-RA-69999,confirmed,Complete e-bike,TRUE,Stem or handlebar,Fall or crash
+CA-RA-70047,v1.3,EV-CA-RA-70047,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+CA-RA-70173,v1.3,EV-US-19157,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-70295,v1.3,EV-CA-RA-70295,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-70389,v1.3,EV-US-19175,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-70515,v1.3,EV-US-19173,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-71802,v1.3,EV-CA-RA-71802,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-71826,v1.3,EV-CA-RA-71826,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-71893,v1.3,EV-US-20042,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-72163,v1.3,EV-CA-RA-72163,confirmed,Component,FALSE,Saddle or seatpost,Fall or crash
+CA-RA-72174,v1.3,EV-CA-RA-72174,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-72418,v1.3,EV-US-23086,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-73069,v1.3,EV-CA-RA-73069,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-73447,v1.3,EV-US-20150,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-73579,v1.3,EV-US-23757,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-73661,v1.3,EV-CA-RA-73661,confirmed,Component,FALSE,Saddle or seatpost,Fall or crash
+CA-RA-73805,v1.3,EV-US-23223,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-73903-NID61596,v1.3,EV-US-20179,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-73903-NID73903,v1.3,EV-US-23239,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-73909,v1.3,EV-CA-RA-73909,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-74170,v1.3,EV-US-23276,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-74273,v1.3,EV-US-21025,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-74311-NID61828,v1.3,EV-CA-RA-74311-NID61828,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-74311-NID74311,v1.3,EV-US-23294,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-74325,v1.3,EV-CA-RA-74325,confirmed,Complete bicycle,FALSE,Other or unclear,Other
+CA-RA-74387,v1.3,EV-US-21036,confirmed,Component,FALSE,Frame,Fall or crash
+CA-RA-74653,v1.3,EV-US-24718,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-74965,v1.3,EV-CA-RA-74965,confirmed,Component,FALSE,Brakes,Fall or crash
+CA-RA-75119,v1.3,EV-US-24136,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-75161,v1.3,EV-US-24148,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-75245,v1.3,EV-US-21773,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-75362,v1.3,EV-US-24194,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-75394,v1.3,EV-US-24203,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-75666,v1.3,EV-US-24275,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-75673,v1.3,EV-US-21142,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-75842,v1.3,EV-US-24332,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-75853,v1.3,EV-CA-RA-75853,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-75997,v1.3,EV-US-24354,probable,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-76005,v1.3,EV-CA-RA-76005,confirmed,Accessory,FALSE,Accessory,Other
+CA-RA-76052,v1.3,EV-CA-RA-76052,confirmed,Accessory,FALSE,Accessory,Fall or crash
+CA-RA-76054,v1.3,EV-CA-RA-76054,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-76235,v1.3,EV-US-21183,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-76487,v1.3,EV-US-22003,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-76613,v1.3,EV-CA-RA-76613,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+CA-RA-76620,v1.3,EV-CA-RA-76620,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-76756,v1.3,EV-US-25156,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-77108,v1.3,EV-US-25177,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+CA-RA-77776,v1.3,EV-US-25381,confirmed,Complete e-bike,TRUE,Fork,Fall or crash
+CA-RA-77791,v1.3,EV-US-25445,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+CA-RA-77805,v1.3,EV-CA-RA-77805,confirmed,Complete e-bike,TRUE,Brakes,Fall or crash
+CA-RA-78047,v1.3,EV-CA-RA-78047,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-78121,v1.3,EV-CA-RA-78121,confirmed,Accessory,FALSE,Accessory,Fire or burn
+CA-RA-78426,v1.3,EV-US-26078,confirmed,Accessory,FALSE,Accessory,Other
+CA-RA-78451,v1.3,EV-CA-RA-78451,confirmed,Component,FALSE,Saddle or seatpost,Fall or crash
+CA-RA-78485,v1.3,EV-US-26088,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+CA-RA-81252,v1.3,EV-US-26035,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+CA-RA-81449,v1.3,EV-CA-RA-81449,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+CA-RA-81472,v1.3,EV-CA-RA-81472,confirmed,Component,FALSE,Fork,Fall or crash
+CA-RA-81595,v1.3,EV-CA-RA-81595,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+CA-RA-82619,v1.3,EV-US-27015,confirmed,Accessory,FALSE,Accessory,Other
+CA-RA-82806,v1.3,EV-US-26746,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-00016a,v1.3,EV-US-00016a,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-00030,v1.3,EV-US-00030,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-00031,v1.3,EV-US-00031,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-00072a,v1.3,EV-US-00072a,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-00105,v1.3,EV-US-00105,confirmed,Component,FALSE,Fork,Fall or crash
+US-00106,v1.3,EV-US-00106,confirmed,Component,FALSE,Fork,Fall or crash
+US-00160,v1.3,EV-US-00160,confirmed,Unclear,FALSE,Accessory,Laceration
+US-00187,v1.3,EV-US-00187,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-00192,v1.3,EV-US-00192,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-01011,v1.3,EV-US-01011,confirmed,Component,FALSE,Fork,Fall or crash
+US-01044,v1.3,EV-US-01044,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-01045,v1.3,EV-US-01045,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-01074,v1.3,EV-US-01074,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-01091,v1.3,EV-US-01091,confirmed,Component,FALSE,Fork,Fall or crash
+US-01103,v1.3,EV-US-01103,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Other
+US-01132,v1.3,EV-US-01132,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-01142,v1.3,EV-US-01142,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-01160b,v1.3,EV-US-01160b,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-01200,v1.3,EV-US-01200,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-01212,v1.3,EV-US-01212,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-01216,v1.3,EV-US-01216,confirmed,Component,FALSE,Fork,Fall or crash
+US-01525,v1.3,EV-US-01525,confirmed,Complete e-bike,TRUE,Stem or handlebar,Fall or crash
+US-02006,v1.3,EV-US-02006,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-02012,v1.3,EV-US-02012,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-02026,v1.3,EV-US-02026,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-02038,v1.3,EV-US-02038,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-02039,v1.3,EV-US-02039,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-02040,v1.3,EV-US-02040,confirmed,Unclear,FALSE,Accessory,Other
+US-02054,v1.3,EV-US-02054,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-02081,v1.3,EV-US-02081,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-02110,v1.3,EV-US-02110,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+US-02143,v1.3,EV-US-02143,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-02147,v1.3,EV-US-02147,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-02148,v1.3,EV-US-02148,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-02158,v1.3,EV-US-02158,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-02183,v1.3,EV-US-02183,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-02198,v1.3,EV-US-02198,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-02208,v1.3,EV-US-02208,confirmed,Component,FALSE,Saddle or seatpost,Fall or crash
+US-02228,v1.3,EV-US-02228,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-02229,v1.3,EV-US-02229,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-02236,v1.3,EV-US-02236,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-02237,v1.3,EV-US-02237,confirmed,Accessory,FALSE,Accessory,Other
+US-02240,v1.3,EV-US-02240,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-02251,v1.3,EV-US-02251,confirmed,"E-bike battery, charger, or power part",TRUE,E-bike electrical system,Fire or burn
+US-03002,v1.3,EV-US-03002,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-03018,v1.3,EV-US-03018,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-03024,v1.3,EV-US-03024,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-03066,v1.3,EV-US-03066,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-03109,v1.3,EV-US-03109,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-03169,v1.3,EV-US-03169,confirmed,Component,FALSE,Fork,Fall or crash
+US-03506,v1.3,EV-US-03506,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-04003,v1.3,EV-US-04003,confirmed,Accessory,FALSE,Accessory,Other
+US-04113,v1.3,EV-US-04113,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-04164,v1.3,EV-US-04164,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-04220,v1.3,EV-US-04220,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-04226,v1.3,EV-US-04226,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-04227,v1.3,EV-US-04227,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-04522,v1.3,EV-US-04522,confirmed,Component,FALSE,Brakes,Fall or crash
+US-05009,v1.3,EV-US-05009,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-05039,v1.3,EV-US-05039,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-05080,v1.3,EV-US-05080,confirmed,Unclear,FALSE,Accessory,Other
+US-05102,v1.3,EV-US-05102,confirmed,Component,FALSE,Brakes,Fall or crash
+US-05166,v1.3,EV-US-05166,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-05217,v1.3,EV-US-05217,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-05229,v1.3,EV-US-05229,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-05239,v1.3,EV-US-05239,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-05241,v1.3,EV-US-05241,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-05243,v1.3,EV-US-05243,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-05256,v1.3,EV-US-05256,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-05506,v1.3,EV-US-05506,confirmed,Component,FALSE,Fork,Fall or crash
+US-05507,v1.3,EV-US-05507,confirmed,Component,FALSE,Fork,Fall or crash
+US-05530,v1.3,EV-US-05530,confirmed,Component,FALSE,Saddle or seatpost,Fall or crash
+US-05543,v1.3,EV-US-05543,confirmed,Component,FALSE,Saddle or seatpost,Fall or crash
+US-05550,v1.3,EV-US-05550,confirmed,Component,FALSE,Frame,Fall or crash
+US-05592,v1.3,EV-US-05592,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-05593,v1.3,EV-US-05593,confirmed,Complete e-bike,TRUE,"Wheels, hubs, or tires",Fall or crash
+US-06017,v1.3,EV-US-06017,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-06069,v1.3,EV-US-06069,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-06078,v1.3,EV-US-06078,confirmed,Unclear,FALSE,Other or unclear,Fall or crash
+US-06195,v1.3,EV-US-06195,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-06206,v1.3,EV-US-06206,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-06209,v1.3,EV-US-06209,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-06269,v1.3,EV-US-06269,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-06520,v1.3,EV-US-06520,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-06564,v1.3,EV-US-06564,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-07008,v1.3,EV-US-07008,confirmed,Accessory,FALSE,Accessory,Fire or burn
+US-07014,v1.3,EV-US-07014,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-07116,v1.3,EV-US-07116,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-07142,v1.3,EV-US-07142,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-07153,v1.3,EV-US-07153,confirmed,Component,FALSE,Brakes,Fall or crash
+US-07206,v1.3,EV-US-07206,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-07211,v1.3,EV-US-07211,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-07260,v1.3,EV-US-07260,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-07517,v1.3,EV-US-07517,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-07578,v1.3,EV-US-07578,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-08027,v1.3,EV-US-08027,confirmed,Component,FALSE,Brakes,Fall or crash
+US-08028,v1.3,EV-US-08028,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-08040,v1.3,EV-US-08040,confirmed,Component,FALSE,Fork,Fall or crash
+US-08156,v1.3,EV-US-08156,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-08186,v1.3,EV-US-08186,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-08321,v1.3,EV-US-08321,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-08337,v1.3,EV-US-08337,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-08354,v1.3,EV-US-08354,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-08365,v1.3,EV-US-08365,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-08368,v1.3,EV-US-08368,confirmed,Component,FALSE,Fork,Fall or crash
+US-08385,v1.3,EV-US-08385,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-08506,v1.3,EV-US-08506,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-08534,v1.3,EV-US-08534,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-09022,v1.3,EV-US-09022,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-09045,v1.3,EV-US-09045,confirmed,Accessory,FALSE,Accessory,Fire or burn
+US-09082,v1.3,EV-US-09082,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-09096,v1.3,EV-US-09096,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-09116,v1.3,EV-US-09116,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-09125,v1.3,EV-US-09125,confirmed,Component,FALSE,Fork,Fall or crash
+US-09135,v1.3,EV-US-09135,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-09149,v1.3,EV-US-09149,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-09155,v1.3,EV-US-09155,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-09197,v1.3,EV-US-09197,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-09198,v1.3,EV-US-09198,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-09214,v1.3,EV-US-09214,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-09223,v1.3,EV-US-09223,confirmed,Component,FALSE,Frame,Fall or crash
+US-09224,v1.3,EV-US-09224,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-09225,v1.3,EV-US-09225,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-09234,v1.3,EV-US-09234,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-09313,v1.3,EV-US-09313,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-09314,v1.3,EV-US-09314,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-09342,v1.3,EV-US-09342,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-09715,v1.3,EV-US-09715,confirmed,Component,FALSE,Fork,Fall or crash
+US-10009,v1.3,EV-US-10009,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-10011,v1.3,EV-US-10011,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+US-10038,v1.3,EV-US-10038,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-10081,v1.3,EV-US-10081,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-10107,v1.3,EV-US-10107,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-10174,v1.3,EV-US-10174,confirmed,Accessory,FALSE,Other or unclear,Other
+US-10175,v1.3,EV-US-10175,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-10219,v1.3,EV-US-10219,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+US-10221,v1.3,EV-US-10221,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-10231,v1.3,EV-US-10231,confirmed,Component,FALSE,Frame,Fall or crash
+US-10290,v1.3,EV-US-10290,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-10293,v1.3,EV-US-10293,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-10296,v1.3,EV-US-10296,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-10730,v1.3,EV-US-10730,confirmed,Component,FALSE,Fork,Fall or crash
+US-10756,v1.3,EV-US-10756,confirmed,Complete bicycle,FALSE,Other or unclear,Other
+US-11010,v1.3,EV-US-11010,confirmed,Component,FALSE,Brakes,Fall or crash
+US-11027,v1.3,EV-US-11027,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+US-11038,v1.3,EV-US-11038,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-11045,v1.3,EV-US-11045,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-11064,v1.3,EV-US-11064,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-11083,v1.3,EV-US-11083,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-11139,v1.3,EV-US-11139,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-11140,v1.3,EV-US-11140,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-11166,v1.3,EV-US-11166,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-11241,v1.3,EV-US-11241,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-11330,v1.3,EV-US-11330,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-11331,v1.3,EV-US-11331,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-11734,v1.3,EV-US-11734,confirmed,Accessory,FALSE,Accessory,Fire or burn
+US-12024,v1.3,EV-US-12024,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+US-12078,v1.3,EV-US-12078,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-12088,v1.3,EV-US-12088,confirmed,Component,FALSE,Fork,Fall or crash
+US-12095,v1.3,EV-US-12095,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-12096,v1.3,EV-US-12096,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-12112,v1.3,EV-US-12112,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-12113,v1.3,EV-US-12113,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-12125,v1.3,EV-US-12125,confirmed,Component,FALSE,Brakes,Fall or crash
+US-12145,v1.3,EV-US-12145,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-12149,v1.3,EV-US-12149,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-12151,v1.3,EV-US-12151,confirmed,Component,FALSE,Brakes,Fall or crash
+US-12175,v1.3,EV-US-12175,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-12183,v1.3,EV-US-12183,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-12202,v1.3,EV-US-12202,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-12207,v1.3,EV-US-12207,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-12257,v1.3,EV-US-12257,confirmed,Component,FALSE,Brakes,Fall or crash
+US-12264,v1.3,EV-US-12264,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-12271,v1.3,EV-US-12271,confirmed,Component,FALSE,Brakes,Fall or crash
+US-12272,v1.3,EV-US-12272,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-12281,v1.3,EV-US-12281,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-12702,v1.3,EV-US-12702,probable,"E-bike battery, charger, or power part",TRUE,E-bike electrical system,Fire or burn
+US-13038,v1.3,EV-US-13038,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-13074,v1.3,EV-US-13074,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-13075,v1.3,EV-US-13075,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-13102,v1.3,EV-US-13102,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-13144,v1.3,EV-US-13144,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-13148,v1.3,EV-US-13148,confirmed,Component,FALSE,Brakes,Fall or crash
+US-13170,v1.3,EV-US-13170,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-13181,v1.3,EV-US-13181,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-13185,v1.3,EV-US-13185,confirmed,Component,FALSE,Fork,Fall or crash
+US-13213,v1.3,EV-US-13213,confirmed,Component,FALSE,Fork,Fall or crash
+US-13231,v1.3,EV-US-13231,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-13261,v1.3,EV-US-13261,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+US-13289,v1.3,EV-US-13289,confirmed,Component,FALSE,Brakes,Fall or crash
+US-13703,v1.3,EV-US-13703,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-13705,v1.3,EV-US-13705,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-13745,v1.3,EV-US-13745,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-14033,v1.3,EV-US-14033,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-14038,v1.3,EV-US-14038,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-14055,v1.3,EV-US-14055,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-14063,v1.3,EV-US-14063,confirmed,Component,FALSE,Fork,Fall or crash
+US-14073,v1.3,EV-US-14073,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-14079,v1.3,EV-US-14079,confirmed,Component,FALSE,Brakes,Fall or crash
+US-14096,v1.3,EV-US-14096,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-14099,v1.3,EV-US-14099,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+US-14127,v1.3,EV-US-14127,confirmed,Component,FALSE,Brakes,Fall or crash
+US-14130,v1.3,EV-US-14130,confirmed,Complete e-bike,TRUE,Fork,Fall or crash
+US-14159,v1.3,EV-US-14159,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-14168,v1.3,EV-US-14168,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-14183,v1.3,EV-US-14183,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-14202,v1.3,EV-US-14202,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-14213,v1.3,EV-US-14213,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-14215,v1.3,EV-US-14215,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-14234,v1.3,EV-US-14234,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-14245,v1.3,EV-US-14245,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-14266,v1.3,EV-US-14266,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-14739,v1.3,EV-US-14739,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-15013,v1.3,EV-US-15013,confirmed,Component,FALSE,Frame,Fall or crash
+US-15040,v1.3,EV-US-15040,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-15041,v1.3,EV-US-15041,confirmed,Component,FALSE,Fork,Fall or crash
+US-15076,v1.3,EV-US-15076,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-15078,v1.3,EV-US-15078,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-15104,v1.3,EV-US-15104,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-15110,v1.3,EV-US-15110,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-15114,v1.3,EV-US-15114,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+US-15118,v1.3,EV-US-15118,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-15124,v1.3,EV-US-15124,confirmed,"E-bike battery, charger, or power part",TRUE,E-bike electrical system,Fire or burn
+US-15128,v1.3,EV-US-15128,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-15152,v1.3,EV-US-15152,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-15166,v1.3,EV-US-15166,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-15169,v1.3,EV-US-15169,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-15184,v1.3,EV-US-15184,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-15211,v1.3,EV-US-15211,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-15221,v1.3,EV-US-15221,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-15224,v1.3,EV-US-15224,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+US-15231,v1.3,EV-US-15231,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-15251,v1.3,EV-US-15251,confirmed,Complete bicycle,FALSE,Stem or handlebar,Other
+US-15253,v1.3,EV-US-15253,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-16023,v1.3,EV-US-16023,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-16037,v1.3,EV-US-16037,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-16049,v1.3,EV-US-16049,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+US-16061,v1.3,EV-US-16061,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-16068,v1.3,EV-US-16068,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-16072,v1.3,EV-US-16072,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-16121,v1.3,EV-US-16121,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-16122,v1.3,EV-US-16122,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-16125,v1.3,EV-US-16125,confirmed,Accessory,FALSE,Accessory,Other
+US-16128,v1.3,EV-US-16128,confirmed,Accessory,FALSE,Accessory,Fire or burn
+US-16153,v1.3,EV-US-16153,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-16165,v1.3,EV-US-16165,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-16166,v1.3,EV-US-16166,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+US-16176,v1.3,EV-US-16176,confirmed,Component,FALSE,Fork,Fall or crash
+US-16229,v1.3,EV-US-16229,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-16270,v1.3,EV-US-16270,confirmed,Complete bicycle,FALSE,Saddle or seatpost,Fall or crash
+US-16723,v1.3,EV-US-16723,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Laceration
+US-16727,v1.3,EV-US-16727,confirmed,Component,FALSE,Fork,Fall or crash
+US-16747,v1.3,EV-US-16747,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-16752,v1.3,EV-US-16752,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-17008,v1.3,EV-US-17008,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-17022,v1.3,EV-US-17022,confirmed,Component,FALSE,Frame,Fall or crash
+US-17025,v1.3,EV-US-17025,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-17052,v1.3,EV-US-17052,confirmed,Accessory,FALSE,Accessory,Other
+US-17070,v1.3,EV-US-17070,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-17111,v1.3,EV-US-17111,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-17114,v1.3,EV-US-17114,confirmed,Complete e-bike,TRUE,Fork,Fall or crash
+US-17117,v1.3,EV-US-17117,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-17126,v1.3,EV-US-17126,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-17140,v1.3,EV-US-17140,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-17147,v1.3,EV-US-17147,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-17152,v1.3,EV-US-17152,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+US-17175,v1.3,EV-US-17175,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-17708,v1.3,EV-US-17708,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-17750,v1.3,EV-US-17750,confirmed,Component,FALSE,Fork,Fall or crash
+US-17754,v1.3,EV-US-17754,confirmed,Component,TRUE,"Wheels, hubs, or tires",Fall or crash
+US-18002,v1.3,EV-US-18002,confirmed,Component,FALSE,Brakes,Fall or crash
+US-18025,v1.3,EV-US-18025,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-18069,v1.3,EV-US-18069,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-18074,v1.3,EV-US-18074,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-18099,v1.3,EV-US-18099,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-18108,v1.3,EV-US-18108,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-18121,v1.3,EV-US-18121,confirmed,Component,FALSE,Brakes,Fall or crash
+US-18151,v1.3,EV-US-18151,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-18166,v1.3,EV-US-18166,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-18193,v1.3,EV-US-18193,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-18197,v1.3,EV-US-18197,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-18200,v1.3,EV-US-18200,confirmed,"E-bike battery, charger, or power part",TRUE,E-bike electrical system,Fall or crash
+US-18236,v1.3,EV-US-18236,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-19019,v1.3,EV-US-19019,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-19040,v1.3,EV-US-19040,confirmed,Component,FALSE,Fork,Fall or crash
+US-19052,v1.3,EV-US-19052,confirmed,Complete e-bike,TRUE,"Wheels, hubs, or tires",Fall or crash
+US-19069,v1.3,EV-US-19069,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-19097,v1.3,EV-US-19097,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-19104,v1.3,EV-US-19104,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-19126,v1.3,EV-US-19126,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-19156,v1.3,EV-US-19156,confirmed,Complete e-bike,TRUE,Saddle or seatpost,Fall or crash
+US-19157,v1.3,EV-US-19157,confirmed,Component,FALSE,Fork,Fall or crash
+US-19173,v1.3,EV-US-19173,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-19175,v1.3,EV-US-19175,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-19704,v1.3,EV-US-19704,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-19729,v1.3,EV-US-19729,confirmed,Complete e-bike,TRUE,Stem or handlebar,Fall or crash
+US-20035,v1.3,EV-US-20035,confirmed,Complete e-bike,TRUE,Accessory,Fall or crash
+US-20036,v1.3,EV-US-20036,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-20039,v1.3,EV-US-20039,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-20042,v1.3,EV-US-20042,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-20104,v1.3,EV-US-20104,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-20150,v1.3,EV-US-20150,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-20179,v1.3,EV-US-20179,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-20188,v1.3,EV-US-20188,confirmed,Complete e-bike,TRUE,E-bike electrical system,Fall or crash
+US-20190,v1.3,EV-US-20190,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-20728,v1.3,EV-US-20728,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-21025,v1.3,EV-US-21025,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-21036,v1.3,EV-US-21036,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-21051,v1.3,EV-US-21051,confirmed,Complete e-bike,TRUE,Accessory,Fall or crash
+US-21063,v1.3,EV-US-21063,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-21090,v1.3,EV-US-21090,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-21116,v1.3,EV-US-21116,confirmed,Complete bicycle,FALSE,E-bike electrical system,Fall or crash
+US-21142,v1.3,EV-US-21142,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-21163,v1.3,EV-US-21163,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-21183,v1.3,EV-US-21183,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-21702,v1.3,EV-US-21702,confirmed,Component,FALSE,Drivetrain or pedals,Laceration
+US-21770,v1.3,EV-US-21770,confirmed,Accessory,FALSE,Accessory,Fire or burn
+US-21773,v1.3,EV-US-21773,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-21781,v1.3,EV-US-21781,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-22003,v1.3,EV-US-22003,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-22006,v1.3,EV-US-22006,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-22051,v1.3,EV-US-22051,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-22100,v1.3,EV-US-22100,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-22131,v1.3,EV-US-22131,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-22132,v1.3,EV-US-22132,confirmed,Complete e-bike,TRUE,E-bike electrical system,Fire or burn
+US-22155,v1.3,EV-US-22155,confirmed,Complete e-bike,TRUE,Accessory,Fall or crash
+US-22209,v1.3,EV-US-22209,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-22222,v1.3,EV-US-22222,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-22735,v1.3,EV-US-22735,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-22780,v1.3,EV-US-22780,probable,Accessory,FALSE,Accessory,Fall or crash
+US-23003,v1.3,EV-US-23003,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-23007,v1.3,EV-US-23007,confirmed,Complete e-bike,TRUE,E-bike electrical system,Fire or burn
+US-23077,v1.3,EV-US-23077,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-23086,v1.3,EV-US-23086,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-23168,v1.3,EV-US-23168,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-23169,v1.3,EV-US-23169,confirmed,Complete e-bike,TRUE,Brakes,Fall or crash
+US-23223,v1.3,EV-US-23223,confirmed,Component,FALSE,Brakes,Fall or crash
+US-23239,v1.3,EV-US-23239,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-23276,v1.3,EV-US-23276,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-23294,v1.3,EV-US-23294,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-23295,v1.3,EV-US-23295,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-23709,v1.3,EV-US-23709,confirmed,Complete e-bike,TRUE,"Wheels, hubs, or tires",Fall or crash
+US-23716,v1.3,EV-US-23716,confirmed,Complete e-bike,TRUE,E-bike electrical system,Fire or burn
+US-23727,v1.3,EV-US-23727,confirmed,Complete e-bike,TRUE,Fork,Fall or crash
+US-23757,v1.3,EV-US-23757,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-23761,v1.3,EV-US-23761,confirmed,Complete e-bike,TRUE,Other or unclear,Other
+US-23789,v1.3,EV-US-23789,confirmed,Component,TRUE,Brakes,Fall or crash
+US-24075,v1.3,EV-US-24075,confirmed,Complete e-bike,TRUE,E-bike electrical system,Fall or crash
+US-24092,v1.3,EV-US-24092,confirmed,Complete e-bike,TRUE,E-bike electrical system,Fire or burn
+US-24104,v1.3,EV-US-24104,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-24105,v1.3,EV-US-24105,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-24136,v1.3,EV-US-24136,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-24148,v1.3,EV-US-24148,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-24194,v1.3,EV-US-24194,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-24203,v1.3,EV-US-24203,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-24266,v1.3,EV-US-24266,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-24275,v1.3,EV-US-24275,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-24283,v1.3,EV-US-24283,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-24332,v1.3,EV-US-24332,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-24354,v1.3,EV-US-24354,probable,Accessory,FALSE,Accessory,Other
+US-24708,v1.3,EV-US-24708,confirmed,Complete e-bike,TRUE,Other or unclear,Fall or crash
+US-24718,v1.3,EV-US-24718,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-25043,v1.3,EV-US-25043,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-25137,v1.3,EV-US-25137,confirmed,Complete e-bike,TRUE,Accessory,Fall or crash
+US-25149,v1.3,EV-US-25149,confirmed,Complete e-bike,TRUE,Brakes,Fall or crash
+US-25156,v1.3,EV-US-25156,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-25177,v1.3,EV-US-25177,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-25200,v1.3,EV-US-25200,confirmed,Complete e-bike,TRUE,Drivetrain or pedals,Fall or crash
+US-25244,v1.3,EV-US-25244,confirmed,Complete e-bike,TRUE,E-bike electrical system,Fire or burn
+US-25319,v1.3,EV-US-25319,confirmed,Complete e-bike,TRUE,Saddle or seatpost,Fall or crash
+US-25381,v1.3,EV-US-25381,confirmed,Complete e-bike,TRUE,Fork,Fall or crash
+US-25382,v1.3,EV-US-25382,confirmed,Complete bicycle,FALSE,Other or unclear,Other
+US-25391,v1.3,EV-US-25391,confirmed,Complete e-bike,TRUE,E-bike electrical system,Fire or burn
+US-25403,v1.3,EV-US-25403,confirmed,Complete e-bike,TRUE,E-bike electrical system,Fire or burn
+US-25445,v1.3,EV-US-25445,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-26035,v1.3,EV-US-26035,confirmed,Complete bicycle,FALSE,Frame,Fall or crash
+US-26051,v1.3,EV-US-26051,confirmed,Accessory,FALSE,Accessory,Fire or burn
+US-26078,v1.3,EV-US-26078,confirmed,Accessory,FALSE,Accessory,Fall or crash
+US-26088,v1.3,EV-US-26088,confirmed,Complete bicycle,FALSE,Brakes,Fall or crash
+US-26138,v1.3,EV-US-26138,confirmed,Complete e-bike,TRUE,Drivetrain or pedals,Fall or crash
+US-26152,v1.3,EV-US-26152,confirmed,Complete e-bike,TRUE,Frame,Fall or crash
+US-26180,v1.3,EV-US-26180,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-26220,v1.3,EV-US-26220,confirmed,Complete e-bike,TRUE,"Wheels, hubs, or tires",Fall or crash
+US-26236,v1.3,EV-US-26236,confirmed,Complete e-bike,TRUE,Other or unclear,Other
+US-26330,v1.3,EV-US-26330,confirmed,Complete e-bike,TRUE,Fork,Fall or crash
+US-26447,v1.3,EV-US-26447,confirmed,Accessory,FALSE,Accessory,Other
+US-26454,v1.3,EV-US-26454,confirmed,Accessory,FALSE,Accessory,Other
+US-26696,v1.3,EV-US-26696,confirmed,Component,FALSE,Fork,Fall or crash
+US-26746,v1.3,EV-US-26746,confirmed,Complete bicycle,FALSE,Stem or handlebar,Fall or crash
+US-27004,v1.3,EV-US-27004,confirmed,Complete e-bike,TRUE,Saddle or seatpost,Fall or crash
+US-27015,v1.3,EV-US-27015,confirmed,Accessory,FALSE,Accessory,Other
+US-27017,v1.3,EV-US-27017,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+US-27073,v1.3,EV-US-27073,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-27086,v1.3,EV-US-27086,confirmed,Complete e-bike,TRUE,"Wheels, hubs, or tires",Fall or crash
+US-78040,v1.3,EV-US-78040,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-78046,v1.3,EV-US-78046,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-78075,v1.3,EV-US-78075,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-78091,v1.3,EV-US-78091,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-84039,v1.3,EV-US-84039,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-84070,v1.3,EV-US-84070,confirmed,Component,FALSE,Fork,Fall or crash
+US-85060,v1.3,EV-US-85060,confirmed,Component,FALSE,Fork,Fall or crash
+US-86079,v1.3,EV-US-86079,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-87043,v1.3,EV-US-87043,confirmed,Component,FALSE,"Wheels, hubs, or tires",Laceration
+US-88010,v1.3,EV-US-88010,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-90016,v1.3,EV-US-90016,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-90017,v1.3,EV-US-90017,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-90096,v1.3,EV-US-90096,confirmed,Complete bicycle,FALSE,Other or unclear,Other
+US-90109,v1.3,EV-US-90109,confirmed,Accessory,FALSE,Accessory,Other
+US-90138,v1.3,EV-US-90138,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-92134,v1.3,EV-US-92134,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-92137,v1.3,EV-US-92137,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-93097,v1.3,EV-US-93097,confirmed,Complete bicycle,FALSE,Accessory,Fall or crash
+US-93105,v1.3,EV-US-93105,confirmed,Complete bicycle,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-94112,v1.3,EV-US-94112,confirmed,Component,FALSE,Fork,Fall or crash
+US-95031,v1.3,EV-US-95031,confirmed,Component,FALSE,Saddle or seatpost,Fall or crash
+US-95032,v1.3,EV-US-95032,confirmed,Component,FALSE,Fork,Fall or crash
+US-95122,v1.3,EV-US-95122,confirmed,Complete bicycle,FALSE,Fork,Fall or crash
+US-95136,v1.3,EV-US-95136,confirmed,Component,FALSE,Fork,Fall or crash
+US-95155,v1.3,EV-US-95155,confirmed,Component,FALSE,Stem or handlebar,Fall or crash
+US-96045,v1.3,EV-US-96045,confirmed,Component,FALSE,Frame,Laceration
+US-96049,v1.3,EV-US-96049,confirmed,Component,FALSE,Fork,Fall or crash
+US-96052,v1.3,EV-US-96052,confirmed,Component,FALSE,"Wheels, hubs, or tires",Fall or crash
+US-96080,v1.3,EV-US-96080,confirmed,Component,FALSE,Fork,Fall or crash
+US-96114,v1.3,EV-US-96114,confirmed,Component,FALSE,Fork,Fall or crash
+US-96120,v1.3,EV-US-96120,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-96161,v1.3,EV-US-96161,confirmed,Component,FALSE,Fork,Fall or crash
+US-96168,v1.3,EV-US-96168,confirmed,Component,FALSE,Fork,Fall or crash
+US-97051,v1.3,EV-US-97051,confirmed,Component,FALSE,Fork,Fall or crash
+US-97075,v1.3,EV-US-97075,confirmed,Component,FALSE,Fork,Fall or crash
+US-97149,v1.3,EV-US-97149,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-97163,v1.3,EV-US-97163,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-98025,v1.3,EV-US-98025,confirmed,Complete bicycle,FALSE,Drivetrain or pedals,Fall or crash
+US-98079,v1.3,EV-US-98079,confirmed,Component,FALSE,Frame,Fall or crash
+US-98099,v1.3,EV-US-98099,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-98110,v1.3,EV-US-98110,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-98112,v1.3,EV-US-98112,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-98123,v1.3,EV-US-98123,confirmed,Component,FALSE,Drivetrain or pedals,Fall or crash
+US-99071,v1.3,EV-US-99071,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-99080,v1.3,EV-US-99080,confirmed,Component,FALSE,Fork,Fall or crash
+US-99111a,v1.3,EV-US-99111a,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-99145a,v1.3,EV-US-99145a,confirmed,Complete bicycle,FALSE,Other or unclear,Fall or crash
+US-99155b,v1.3,EV-US-99155b,confirmed,Complete bicycle,FALSE,Fork,Fall or crash

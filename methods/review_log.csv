@@ -1,0 +1,8 @@
+record_id,reviewed_on,outcome,note
+US-99071,2026-12-11,accepted,CPSC revised notice text; frame cracking at the head tube is correctly coded as Frame
+US-27132,2026-12-11,accepted,Fork loses air pressure; linked with CA-RA-83052
+CA-RA-83052,2026-12-11,accepted,Fork air assembly snap ring; linked with US-27132
+US-27126,2026-12-11,accepted,Head tube crack; linked with CA-RA-82968
+CA-RA-82968,2026-12-11,accepted,Head tube crack; linked with US-27126
+CA-RA-83068,2026-12-11,accepted,Frame fracture near a weld at the head tube
+US-27135,2026-12-11,corrected,Product form and failed part set to Accessory in classification_overrides.csv; stays probable

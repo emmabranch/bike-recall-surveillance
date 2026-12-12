@@ -4,6 +4,8 @@
 #       accessories (e.g. light batteries); accessories made for e-bikes (racks)
 #       are not counted as e-bike related; "connector" alone is not electrical.
 # v1.4: "e-bicycle" (Health Canada wording) now counts as an e-bike term.
+# Manual classification overrides (methods/classification_overrides.csv) are
+# applied after the rules, in section 5b. They do not change the rules.
 # Purpose: classify each case by product form, failed component, and hazard;
 # extract incidents, injuries, deaths, units, origin, remedy; flag possible e-motos.
 # Reads:  data-interim/candidates_with_status.csv
@@ -294,6 +296,74 @@ cases <- cases |>
                              )),
                              NA_character_)
   )
+
+# ---------------------------------------------------------------------------
+# 5b. Manual classification overrides (documented review corrections)
+# ---------------------------------------------------------------------------
+# One row per corrected field: record_id, field, value, note. The note says
+# why. Fields that can be overridden, and the values allowed for each:
+#   product_form      one of the six product forms below
+#   is_ebike_related  TRUE or FALSE
+#   failed_component  a component label, or "Other or unclear"
+#   hazard_detail     a hazard category, or "other_injury"
+# hazard_group is not overridden directly. It is recomputed from hazard_detail
+# so the two stay consistent. An override that names an unknown record, field,
+# or value stops the script, so a typo cannot pass silently.
+class_override_path <- "methods/classification_overrides.csv"
+if (!file.exists(class_override_path)) {
+  write_csv(tibble(record_id = character(), field = character(),
+                   value = character(), note = character()),
+            class_override_path)
+}
+class_overrides <- read_csv(class_override_path,
+                            col_types = cols(.default = col_character()))
+
+allowed_values <- list(
+  product_form     = c("Complete bicycle", "Complete e-bike", "Component", "Accessory",
+                       "E-bike battery, charger, or power part", "Unclear"),
+  is_ebike_related = c("TRUE", "FALSE"),
+  failed_component = c(component_rules$label, "Other or unclear"),
+  hazard_detail    = c(hazard_rules$category, "other_injury")
+)
+
+bad_field  <- class_overrides |> filter(!field %in% names(allowed_values))
+bad_value  <- class_overrides |>
+  filter(field %in% names(allowed_values)) |>
+  filter(!map2_lgl(field, value, function(f, v) v %in% allowed_values[[f]]))
+bad_record <- class_overrides |> filter(!record_id %in% cases$record_id)
+duplicated_rows <- class_overrides |> count(record_id, field) |> filter(n > 1)
+
+if (nrow(bad_field) + nrow(bad_value) + nrow(duplicated_rows) > 0) {
+  stop("Problem in ", class_override_path, ":\n",
+       if (nrow(bad_field) > 0) paste("  unknown field:", bad_field$field, collapse = "\n"), "\n",
+       if (nrow(bad_value) > 0) paste("  value not allowed:", bad_value$record_id,
+                                      bad_value$field, bad_value$value, collapse = "\n"), "\n",
+       if (nrow(duplicated_rows) > 0) paste("  more than one row for:", duplicated_rows$record_id,
+                                            duplicated_rows$field, collapse = "\n"))
+}
+# A record that is no longer a case (for example excluded by a case override)
+# is reported, not treated as an error.
+if (nrow(bad_record) > 0) {
+  cat("\nClassification overrides for records that are not cases (ignored):",
+      paste(unique(bad_record$record_id), collapse = ", "), "\n")
+}
+
+for (i in seq_len(nrow(class_overrides))) {
+  ov  <- class_overrides[i, ]
+  row <- cases$record_id == ov$record_id
+  if (!any(row)) next
+  cases[[ov$field]][row] <- if (ov$field == "is_ebike_related") as.logical(ov$value) else ov$value
+}
+
+cases <- cases |>
+  mutate(
+    hazard_group   = coalesce(hazard_rules$group[match(hazard_detail, hazard_rules$category)], "Other"),
+    # The e-moto flag only applies to e-bike related records
+    possible_emoto = possible_emoto & is_ebike_related,
+    emoto_evidence = if_else(possible_emoto, emoto_evidence, NA_character_)
+  )
+
+cat("\nClassification overrides applied:", nrow(class_overrides) - nrow(bad_record), "\n")
 
 # ---------------------------------------------------------------------------
 # 6. Write the public dataset
