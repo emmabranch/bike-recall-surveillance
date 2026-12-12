@@ -5,74 +5,29 @@ subtitle: "Is any kind of recall more common than its own recent history would p
 
 ```{r setup}
 source(here::here("R", "site_setup.R"))
-library(purrr)
+source(here::here("R", "signal_detection.R"))
 
 # Signal detection uses US CPSC notices only: one regulator, a consistent
 # series since 2000, and enough records for a baseline. Canadian counts are
-# too small, and start too late, to support it.
-us <- recalls |>
-  filter(source == "US CPSC", recall_year >= 2000) |>
-  mutate(doy = as.integer(format(recall_date, "%j")))
-
+# too small, and start too late, to support it. The method itself is in
+# R/signal_detection.R, shared with the monthly signal log.
 data_to  <- max(recalls$recall_date)
-cut_doy  <- as.integer(format(data_to, "%j"))
-yrs      <- 2000:this_year
-haz_lv   <- c("Fall or crash", "Fire or burn", "Laceration", "Other")
-comp_lv  <- us |> count(failed_component, sort = TRUE) |> pull(failed_component)
-comp_lv  <- c(setdiff(comp_lv, "Other or unclear"), "Other or unclear")
+sig_year <- as.integer(format(data_to, "%Y"))   # year of the data cut-off, compared year-to-date
+sig_prev <- sig_year - 1                         # last full year
 
-series_defs <- bind_rows(
-  tibble(group = "All", name = "All bicycle recalls"),
-  tibble(group = "E-bikes", name = "E-bike related"),
-  tibble(group = "Hazard", name = haz_lv),
-  tibble(group = "Failed part", name = comp_lv)
-)
+us          <- signal_us(recalls, data_to)
+series_defs <- signal_series(us)
+counts      <- signal_counts(us, series_defs, data_to)
 
-member <- function(group, name) {
-  switch(group,
-         "All"         = rep(TRUE, nrow(us)),
-         "E-bikes"     = us$is_ebike_related,
-         "Hazard"      = us$hazard_group == name,
-         "Failed part" = us$failed_component == name)
-}
-
-counts <- pmap_dfr(series_defs, function(group, name) {
-  m <- member(group, name)
-  tibble(group, name, year = yrs,
-         full = map_int(yrs, function(y) sum(m & us$recall_year == y)),
-         ytd  = map_int(yrs, function(y) sum(m & us$recall_year == y & us$doy <= cut_doy)))
-})
-
-# Baseline: the mean of the five previous years. The current, partial year is
-# compared year-to-date with the same part of the five previous years.
+# Baseline: the mean of the five previous years. Counts below min_count are
+# never flagged.
 baseline_years <- 5
 min_count      <- 3
 
-assess <- counts |>
-  group_by(group, name) |>
-  arrange(year, .by_group = TRUE) |>
-  mutate(
-    base_full = map_dbl(year, function(y) mean(full[year >= y - baseline_years & year <= y - 1])),
-    base_ytd  = map_dbl(year, function(y) mean(ytd[year >= y - baseline_years & year <= y - 1]))
-  ) |>
-  ungroup() |>
-  filter(year >= 2000 + baseline_years) |>
-  mutate(
-    is_ytd   = year == this_year,
-    observed = if_else(is_ytd, ytd, full),
-    expected = if_else(is_ytd, base_ytd, base_full),
-    limit95  = qpois(0.95, expected),
-    limit99  = qpois(0.99, expected),
-    status   = case_when(
-      observed >= min_count & observed > limit99 ~ "Signal",
-      observed >= min_count & observed > limit95 ~ "Watch",
-      TRUE ~ "Expected"
-    ),
-    label = if_else(is_ytd, paste0(year, " to date"), as.character(year))
-  )
+assess <- signal_assess(counts, sig_year, baseline_years, min_count)
 
 recent <- assess |>
-  filter(year >= last_full_year, status != "Expected") |>
+  filter(year >= sig_prev, status != "Expected") |>
   arrange(desc(status == "Signal"), group, name)
 
 describe <- function(df) {
@@ -88,7 +43,7 @@ n_watch  <- sum(assess$status == "Watch")
 ojs_define(
   sig = assess |> select(group, name, year, label, observed, expected, limit95, limit99, status, is_ytd),
   smeta = list(series = series_defs$name, groups = series_defs$group,
-               dataTo = format(data_to, "%d %B %Y"), thisYear = this_year)
+               dataTo = format(data_to, "%d %B %Y"), thisYear = sig_year)
 )
 ```
 
@@ -104,7 +59,7 @@ This is the logic of the historical limits method used in routine notifiable dis
 
 ## What is flagged now
 
-For `r last_full_year` and `r this_year` to date, the flagged series are: `r describe(recent)`.
+For `r sig_prev` and `r sig_year` to date, the flagged series are: `r describe(recent)`.
 
 Across all `r n_tests` series-year comparisons since 2005, `r n_signal` are Signals and `r n_watch` are Watches. If no series had changed, chance alone would be expected to produce up to about `r round(n_tests * 0.01)` Signals and `r round(n_tests * 0.04)` Watches across this many comparisons (in practice fewer, because counts are whole numbers and counts below `r min_count` are never flagged). So a single flag is a reason to look closer, not proof of a problem.
 
@@ -113,30 +68,11 @@ Across all `r n_tests` series-year comparisons since 2005, `r n_signal` are Sign
 The five-year baseline and the minimum count of `r min_count` are choices. The detection was re-run with baselines of 3, 5, and 7 years and minimum counts of 2, 3, and 4 (nine combinations), to see which recent flags hold up whatever the settings.
 
 ```{r sensitivity}
-assess_with <- function(base_n, min_n) {
-  counts |>
-    group_by(group, name) |>
-    arrange(year, .by_group = TRUE) |>
-    mutate(
-      base_full = map_dbl(year, function(y) mean(full[year >= y - base_n & year <= y - 1])),
-      base_ytd  = map_dbl(year, function(y) mean(ytd[year >= y - base_n & year <= y - 1]))
-    ) |>
-    ungroup() |>
-    filter(year >= 2000 + base_n) |>
-    mutate(
-      observed = if_else(year == this_year, ytd, full),
-      expected = if_else(year == this_year, base_ytd, base_full),
-      status = case_when(
-        observed >= min_n & observed > qpois(0.99, expected) ~ "Signal",
-        observed >= min_n & observed > qpois(0.95, expected) ~ "Watch",
-        TRUE ~ "Expected"),
-      label = if_else(year == this_year, paste0(year, " to date"), as.character(year))
-    )
-}
+assess_with <- function(base_n, min_n) signal_assess(counts, sig_year, base_n, min_n)
 grid <- tidyr::expand_grid(base_n = c(3, 5, 7), min_n = c(2, 3, 4))
 sens <- pmap_dfr(grid, function(base_n, min_n) {
   assess_with(base_n, min_n) |>
-    filter(year >= last_full_year, status != "Expected") |>
+    filter(year >= sig_prev, status != "Expected") |>
     mutate(base_n = base_n, min_n = min_n)
 })
 sens_tab <- sens |>
@@ -148,7 +84,7 @@ sens_tab <- sens |>
 ```{r sensitivity-table}
 #| output: asis
 if (nrow(sens_tab) == 0) {
-  cat("No series is flagged for", last_full_year, "or", this_year, "under any of the nine settings.")
+  cat("No series is flagged for", sig_prev, "or", sig_year, "under any of the nine settings.")
 } else {
   knitr::kable(
     sens_tab |> transmute(Series = name, Year = label,

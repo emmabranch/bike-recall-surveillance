@@ -1,0 +1,33 @@
+data_to,logged_on,group,series,year,period,observed,expected,limit95,limit99,status
+2026-11-12,2026-12-11,All,All bicycle recalls,2026,2026 to date,13,12.8,19,22,Expected
+2026-11-12,2026-12-11,All,All bicycle recalls,2025,2025,18,12.6,19,22,Expected
+2026-11-12,2026-12-11,E-bikes,E-bike related,2026,2026 to date,5,3.8,7,9,Expected
+2026-11-12,2026-12-11,E-bikes,E-bike related,2025,2025,10,2.8,6,7,Signal
+2026-11-12,2026-12-11,Failed part,Accessory,2026,2026 to date,4,1.6,4,5,Expected
+2026-11-12,2026-12-11,Failed part,Accessory,2025,2025,3,1.4,4,5,Expected
+2026-11-12,2026-12-11,Failed part,Brakes,2026,2026 to date,0,2,5,6,Expected
+2026-11-12,2026-12-11,Failed part,Brakes,2025,2025,2,1.8,4,6,Expected
+2026-11-12,2026-12-11,Failed part,Drivetrain or pedals,2026,2026 to date,2,1.2,3,4,Expected
+2026-11-12,2026-12-11,Failed part,Drivetrain or pedals,2025,2025,2,2,5,6,Expected
+2026-11-12,2026-12-11,Failed part,E-bike electrical system,2026,2026 to date,0,1.6,4,5,Expected
+2026-11-12,2026-12-11,Failed part,E-bike electrical system,2025,2025,3,1.4,4,5,Expected
+2026-11-12,2026-12-11,Failed part,Fork,2026,2026 to date,2,1.2,3,4,Expected
+2026-11-12,2026-12-11,Failed part,Fork,2025,2025,3,1,3,4,Expected
+2026-11-12,2026-12-11,Failed part,Frame,2026,2026 to date,0,1.4,4,5,Expected
+2026-11-12,2026-12-11,Failed part,Frame,2025,2025,2,1.6,4,5,Expected
+2026-11-12,2026-12-11,Failed part,Other or unclear,2026,2026 to date,1,0.6,2,3,Expected
+2026-11-12,2026-12-11,Failed part,Other or unclear,2025,2025,1,0.4,2,2,Expected
+2026-11-12,2026-12-11,Failed part,Saddle or seatpost,2026,2026 to date,1,0.2,1,2,Expected
+2026-11-12,2026-12-11,Failed part,Saddle or seatpost,2025,2025,1,0,0,0,Expected
+2026-11-12,2026-12-11,Failed part,Stem or handlebar,2026,2026 to date,1,1.8,4,6,Expected
+2026-11-12,2026-12-11,Failed part,Stem or handlebar,2025,2025,0,2,5,6,Expected
+2026-11-12,2026-12-11,Failed part,"Wheels, hubs, or tires",2026,2026 to date,2,1.2,3,4,Expected
+2026-11-12,2026-12-11,Failed part,"Wheels, hubs, or tires",2025,2025,1,1,3,4,Expected
+2026-11-12,2026-12-11,Hazard,Fall or crash,2026,2026 to date,9,10.6,16,19,Expected
+2026-11-12,2026-12-11,Hazard,Fall or crash,2025,2025,13,11,17,19,Expected
+2026-11-12,2026-12-11,Hazard,Fire or burn,2026,2026 to date,0,1.6,4,5,Expected
+2026-11-12,2026-12-11,Hazard,Fire or burn,2025,2025,4,1,3,4,Watch
+2026-11-12,2026-12-11,Hazard,Laceration,2026,2026 to date,0,0,0,0,Expected
+2026-11-12,2026-12-11,Hazard,Laceration,2025,2025,0,0.2,1,2,Expected
+2026-11-12,2026-12-11,Hazard,Other,2026,2026 to date,4,0.6,2,3,Signal
+2026-11-12,2026-12-11,Hazard,Other,2025,2025,1,0.4,2,2,Expected

@@ -7,7 +7,7 @@
 #   1. Keep a copy of the current data/bike_recalls.csv for comparison.
 #   2. Download the CPSC and Health Canada files to temporary paths, check
 #      them, and only then replace the copies in data-raw/.
-#   3. Run 03, 04, 05, 06, 12, and 10 in order. Their console output goes to
+#   3. Run 03, 04, 05, 06, 12, 10, and 13 in order. Their console output goes to
 #      data-interim/update_log.txt.
 #   4. Write data-interim/change_report.md.
 #
@@ -103,7 +103,8 @@ pipeline <- c("R/03_fetch_hc_pages.R",
               "R/05_apply_case_definition.R",
               "R/06_classify_cases.R",
               "R/12_review_status.R",
-              "R/10_data_dictionary.R")
+              "R/10_data_dictionary.R",
+              "R/13_signal_log.R")
 
 pages_before <- length(list.files("data-raw/hc_pages", pattern = "\\.html$"))
 
@@ -222,7 +223,9 @@ report <- c(
   md_table(removed |> select(record_id, source, recall_date, case_status, title)),
   "## Changes to existing notices",
   "",
-  md_table(changes)
+  md_table(changes),
+  # Signal summary written by 13_signal_log.R
+  if (file.exists("data-interim/signal_summary.md")) readLines("data-interim/signal_summary.md")
 )
 
 writeLines(report, report_path)
