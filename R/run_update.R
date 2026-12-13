@@ -6,7 +6,8 @@
 # Steps:
 #   1. Keep a copy of the current data/bike_recalls.csv for comparison.
 #   2. Download the CPSC and Health Canada files to temporary paths, check
-#      them, and only then replace the copies in data-raw/.
+#      their record counts against methods/raw_counts.csv, and only then
+#      replace the copies in data-raw/.
 #   3. Run 03, 04, 05, 06, 12, 10, and 13 in order. Their console output goes to
 #      data-interim/update_log.txt.
 #   4. Write data-interim/change_report.md.
@@ -54,9 +55,23 @@ previous <- read_recalls(prev_path)
 # ---------------------------------------------------------------------------
 # 2. Download both sources, checking each file before it replaces the old one
 # ---------------------------------------------------------------------------
-# A download that fails, or returns far fewer records than the copy we
-# already have, stops the run so a bad file never reaches the pipeline.
-min_share <- 0.95  # new file must hold at least 95% of the previous record count
+# A download that fails, or returns far fewer records than the previous
+# download, stops the run so a bad file never reaches the pipeline.
+#
+# The previous record counts are kept in methods/raw_counts.csv, which is
+# tracked in git. The raw files themselves are not (data-raw/ is ignored), so
+# on GitHub Actions there is no earlier copy to count: the tracked file is
+# what makes the check work there.
+min_share   <- 0.95  # new file must hold at least 95% of the previous record count
+counts_path <- "methods/raw_counts.csv"
+
+previous_counts <- if (file.exists(counts_path)) {
+  read_csv(counts_path, col_types = cols(file = col_character(),
+                                         records = col_integer(),
+                                         downloaded_on = col_date()))
+} else {
+  tibble(file = character(), records = integer(), downloaded_on = as.Date(character()))
+}
 
 download_checked <- function(url, dest, count_records) {
   tmp <- tempfile(fileext = paste0(".", tools::file_ext(dest)))
@@ -67,8 +82,13 @@ download_checked <- function(url, dest, count_records) {
     req_perform(path = tmp)
 
   n_new <- count_records(tmp)
-  n_old <- if (file.exists(dest)) count_records(dest) else 0
-  if (n_new < min_share * n_old) {
+
+  # Previous count: the tracked record first, then a local copy of the file
+  n_old <- previous_counts$records[previous_counts$file == basename(dest)]
+  if (length(n_old) == 0) n_old <- if (file.exists(dest)) count_records(dest) else NA_integer_
+  if (is.na(n_old)) {
+    warning(basename(dest), ": no previous record count, so the size check was skipped.")
+  } else if (n_new < min_share * n_old) {
     stop(sprintf("%s: new file has %d records, previous had %d. Stopping.",
                  basename(dest), n_new, n_old))
   }
@@ -92,6 +112,11 @@ raw_hc <- download_checked(
   "data-raw/hc_recalls_raw.csv", count_hc)
 
 raw_counts <- bind_rows(raw_cpsc, raw_hc)
+
+# Both downloads passed: record their counts for the next run's check
+raw_counts |>
+  transmute(file, records = records_after, downloaded_on = Sys.Date()) |>
+  write_csv(counts_path)
 
 # ---------------------------------------------------------------------------
 # 3. Run the pipeline scripts in order
