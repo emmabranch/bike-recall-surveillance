@@ -31,19 +31,24 @@ jobs:
     env:
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
+      # renv.lock is for local use; here packages come from DESCRIPTION, so
+      # stop renv activating (.Rprofile) and hiding the installed packages
+      RENV_CONFIG_AUTOLOADER_ENABLED: "false"
 
     steps:
       - name: Check out the repository
         uses: actions/checkout@v5
 
-      - name: Set up R (version from renv.lock)
+      - name: Set up R
         uses: r-lib/actions/setup-r@v2
         with:
-          r-version: renv
-          use-public-rspm: true
+          use-public-rspm: true   # prebuilt Linux packages, much faster installs
 
-      - name: Install R packages from renv.lock
-        uses: r-lib/actions/setup-renv@v2
+      # Installs the packages listed under Imports in DESCRIPTION
+      - name: Install R packages from DESCRIPTION
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          dependencies: '"hard"'
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2

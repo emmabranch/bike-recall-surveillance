@@ -1,0 +1,25 @@
+Type: Project
+Package: bikerecallsurveillance
+Title: Bike Recall Surveillance
+Version: 1.0.0
+Description: Packages needed to run the monthly data update (R/run_update.R)
+    and render the site. Used by .github/workflows/monthly-update.yml. The
+    validation scripts (07, 08, 09, 11) also need openxlsx and readxl and are
+    run by hand. renv.lock records exact versions for local use.
+License: MIT + file LICENSE
+Imports:
+    arrow,
+    dplyr,
+    here,
+    httr2,
+    jsonlite,
+    knitr,
+    MASS,
+    purrr,
+    readr,
+    rmarkdown,
+    rvest,
+    scales,
+    stringr,
+    tibble,
+    tidyr

@@ -33,7 +33,7 @@ This is an independent project using public data. It is not affiliated with or e
 
 ## How to reproduce
 
-1. Install R (4.6.2, as recorded in `renv.lock`) and Quarto. Open the project and run `renv::restore()` to install the same package versions.
+1. Install R (4.6.2, as recorded in `renv.lock`) and Quarto. Open the project and run `renv::restore()` to install the same package versions. (The monthly GitHub Action instead installs current versions of the packages listed in `DESCRIPTION`.)
 2. To refresh the data, run `Rscript R/run_update.R` from the project folder. It downloads both sources, checks their record counts against `methods/raw_counts.csv`, runs the pipeline scripts below in order, and writes a change report to `data-interim/change_report.md`. The same script runs monthly on GitHub Actions (`.github/workflows/monthly-update.yml`), which opens a pull request instead of publishing.
 3. The pipeline scripts in `R/`, as run by `run_update.R`:
    - `03_fetch_hc_pages.R` fetches each Health Canada recall page (about 10 minutes the first time; pages are cached)
