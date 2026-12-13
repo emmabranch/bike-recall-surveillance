@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-caf88d5405888202ca95edfd1f403e29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fd71b8d9264328d8005e1a503c86ce2f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-caf88d5405888202ca95edfd1f403e29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d5a9e2c8aa74dbc746691b7594ed096a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9a71e2442b26608438a4912fcc54a479.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d5a9e2c8aa74dbc746691b7594ed096a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -208,7 +208,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Data were downloaded in November 2026. Records up to 12 November 2026 are included.</p>
+<p>Data were last downloaded on 13 December 2026. Records up to 10 December 2026 are included. The data are refreshed monthly (section 6b).</p>
 </section>
 <section id="case-definition" class="level2">
 <h2 class="anchored" data-anchor-id="case-definition">2. Case definition</h2>
@@ -397,6 +397,17 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="a.-statistical-tests">6a. Statistical tests</h2>
 <p>Trends in annual counts use negative binomial regression (quasi-Poisson if that does not converge), reported as rate ratios per five years. Changes in the share of each failed part use differences in proportions with Newcombe 95% intervals. The fire hazard comparison uses a prevalence ratio with a log-scale 95% interval. The code is in <code>R/stats_helpers.R</code>.</p>
 </section>
+<section id="b.-monthly-updates-and-review" class="level2">
+<h2 class="anchored" data-anchor-id="b.-monthly-updates-and-review">6b. Monthly updates and review</h2>
+<ul>
+<li><strong>Schedule.</strong> On the 3rd of each month, an automated job (GitHub Actions) downloads both sources again, reruns every step from fetching Health Canada pages to classification, and renders this site. The result is proposed as a change and reviewed before it is published.</li>
+<li><strong>Download check.</strong> If either source returns fewer than 95% of the records in the previous download, the update stops.</li>
+<li><strong>Same rules for new data.</strong> The case definition and classification rules (v1.3) are not refit when new notices arrive, so new notices are classified exactly as the validated ones were.</li>
+<li><strong>Review status.</strong> Each notice has a <code>review_status</code>. Notices in the validated v1.3 release are <code>v1.3 release</code>. Notices added later, and earlier notices whose classification changed because the regulator revised the notice, are <code>auto-classified, not hand-reviewed</code> until checked by hand, and then <code>reviewed</code>. Corrections found in review are recorded with reasons in <a href="https://github.com/emmabranch/bike-recall-surveillance/blob/main/methods/classification_overrides.csv"><code>classification_overrides.csv</code></a>, and each check in <a href="https://github.com/emmabranch/bike-recall-surveillance/blob/main/methods/review_log.csv"><code>review_log.csv</code></a>. Currently: 633 v1.3 release, 7 reviewed, and 0 awaiting review.</li>
+<li><strong>Signal log.</strong> Each update records the Watch and Signal status of every series in <a href="data/signal_log.csv"><code>signal_log.csv</code></a>. Rows marked <code>retrospective</code> (month ends from January 2024 to October 2026) were computed later from the current data, not recorded at the time.</li>
+<li><strong>Revised notices.</strong> Regulators sometimes revise older notices. Each update’s change report lists every changed field, and changed notices return to review.</li>
+</ul>
+</section>
 <section id="data-dictionary" class="level2">
 <h2 class="anchored" data-anchor-id="data-dictionary">7. Data dictionary</h2>
 <div class="cell">
@@ -406,7 +417,7 @@ ul.task-list li input[type="checkbox"] {
 <colgroup>
 <col style="width: 7%">
 <col style="width: 3%">
-<col style="width: 84%">
+<col style="width: 85%">
 <col style="width: 3%">
 </colgroup>
 <thead>
@@ -485,132 +496,138 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">100.0</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><code>review_status</code></td>
+<td style="text-align: left;">character</td>
+<td style="text-align: left;">Review state: ‘v1.3 release’ (in the v1.3 release, classified by the validated rules, unchanged since), ‘reviewed’ (checked by hand after release, see methods/review_log.csv), or ‘auto-classified, not hand-reviewed’ (added or changed after release and not yet checked).</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><code>product_form</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">What was recalled: Complete bicycle, Complete e-bike, Component, Accessory, E-bike battery, charger, or power part, or Unclear.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>is_ebike_related</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">TRUE if the recalled product is an e-bike (including recalls that mix regular and electric bikes), an e-bike battery, charger, or power part, or a component recalled from e-bikes. Accessories made for e-bikes, such as e-bike racks, are not counted.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>possible_emoto</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">TRUE if e-bike related and the text describes no pedals, a throttle-only design, a speed above 28 mph or 32 km/h, or power above 750 W (US) or 500 W (Canada). Rarely triggered: notices seldom state these specifications.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>emoto_evidence</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">Text evidence behind possible_emoto.</td>
 <td style="text-align: right;">0.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>failed_component</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">The part whose failure creates the hazard. For part-only recalls, the recalled part. Compliance problems with no failing part (for example lead paint) are Other or unclear.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>components_mentioned</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">All component category IDs mentioned in the product name or hazard text, separated by semicolons.</td>
-<td style="text-align: right;">96.2</td>
+<td style="text-align: right;">96.4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>hazard_group</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Main injury mechanism: Fall or crash, Fire or burn, Laceration, or Other.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>hazard_detail</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Detailed hazard: fall_crash, fire_burn, laceration, entrapment_pinch, choking_ingestion, chemical_lead, electrical_shock, or other_injury.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>hazards_mentioned</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">All hazard categories mentioned in the title, issue, or hazard text, separated by semicolons.</td>
-<td style="text-align: right;">90.4</td>
+<td style="text-align: right;">90.8</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>incidents_reported</code></td>
 <td style="text-align: left;">numeric</td>
 <td style="text-align: left;">Number of incidents, reports, complaints, or claims stated in the notice, as reported by the firm or regulator. Extracted from text. NA if no number is stated. Health Canada counts usually refer to Canada only.</td>
-<td style="text-align: right;">84.2</td>
+<td style="text-align: right;">84.7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>injuries_reported</code></td>
 <td style="text-align: left;">numeric</td>
 <td style="text-align: left;">Number of injuries stated in the notice. Extracted from text. NA if no number is stated. 0 where the notice says no injuries were reported.</td>
-<td style="text-align: right;">66.2</td>
+<td style="text-align: right;">66.7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>death_mentioned</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">TRUE if the incident text mentions a death, after removing standard ‘serious injury or death’ risk wording. Review before use: may still reflect risk language rather than reported deaths.</td>
 <td style="text-align: right;">100.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>deaths_reported</code></td>
 <td style="text-align: left;">logical</td>
 <td style="text-align: left;">Number of deaths, where stated as a number.</td>
 <td style="text-align: right;">0.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>units_recalled</code></td>
 <td style="text-align: left;">numeric</td>
 <td style="text-align: left;">Number of units recalled or sold, parsed from units_text (first number stated). CPSC figures are usually US units. Health Canada figures are units sold in Canada.</td>
-<td style="text-align: right;">91.5</td>
+<td style="text-align: right;">91.9</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>units_text</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Units text as published.</td>
-<td style="text-align: right;">91.8</td>
+<td style="text-align: right;">92.2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>remedy_us</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">CPSC remedy options (for example Refund, Repair, Replace). Not available for Health Canada notices.</td>
-<td style="text-align: right;">39.4</td>
+<td style="text-align: right;">39.5</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>origin_primary</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">First country of manufacture named in the notice.</td>
-<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">86.4</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>origin_countries</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">All countries of manufacture named, separated by semicolons.</td>
-<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">86.4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>linked_cpsc_id</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">For Health Canada notices linked to a CPSC notice, the CPSC recall number.</td>
-<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">12.7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>link_method</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">How a Health Canada notice was linked to CPSC: url, date_and_name, or manual. NA if not linked.</td>
-<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">12.7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>hazard_text</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Hazard description from the notice (CPSC Hazards field, or the Health Canada ‘Hazard identified’ or ‘Issue’ section).</td>
 <td style="text-align: right;">99.4</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>description_text</code></td>
 <td style="text-align: left;">character</td>
 <td style="text-align: left;">Product description from the notice.</td>
@@ -627,6 +644,7 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="data/bike_recalls.csv"><code>bike_recalls.csv</code></a>: one row per recall notice (cases only)</li>
 <li><a href="data/bike_recalls.parquet"><code>bike_recalls.parquet</code></a>: the same data with dates and logical columns preserved</li>
 <li><a href="data/data_dictionary.csv"><code>data_dictionary.csv</code></a>: every column, with descriptions and completeness</li>
+<li><a href="data/signal_log.csv"><code>signal_log.csv</code></a>: the Watch and Signal status of every series at each update (section 6b)</li>
 </ul>
 <p>To count recalls across both countries, count distinct <code>event_id</code> values. For trends, filter to <code>in_trend_window</code>.</p>
 </section>
@@ -634,8 +652,8 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="data-credits-and-licences">9. Data credits and licences</h2>
 <div class="source-list">
 <ul>
-<li>US Consumer Product Safety Commission, Recalls API (saferproducts.gov). US government work, public domain. Accessed November 2026.</li>
-<li>Health Canada, Recalls and Safety Alerts (open.canada.ca and recalls-rappels.canada.ca). Contains information licensed under the Open Government Licence – Canada. Accessed November 2026.</li>
+<li>US Consumer Product Safety Commission, Recalls API (saferproducts.gov). US government work, public domain. Accessed monthly since November 2026.</li>
+<li>Health Canada, Recalls and Safety Alerts (open.canada.ca and recalls-rappels.canada.ca). Contains information licensed under the Open Government Licence – Canada. Accessed monthly since November 2026.</li>
 <li>Code: MIT licence. Data keep their original licences.</li>
 </ul>
 </div>

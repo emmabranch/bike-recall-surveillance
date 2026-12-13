@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-caf88d5405888202ca95edfd1f403e29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-fd71b8d9264328d8005e1a503c86ce2f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-caf88d5405888202ca95edfd1f403e29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d5a9e2c8aa74dbc746691b7594ed096a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9a71e2442b26608438a4912fcc54a479.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d5a9e2c8aa74dbc746691b7594ed096a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -205,8 +205,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="canada-and-the-united-states-are-not-directly-comparable" class="level2">
 <h2 class="anchored" data-anchor-id="canada-and-the-united-states-are-not-directly-comparable">5. Canada and the United States are not directly comparable</h2>
 <ul>
-<li><strong>Different start dates.</strong> US records here run from 2000 (391 notices in the trend window). Canadian records start in 2008 (191 notices), because earlier online coverage is sparse.</li>
-<li><strong>Joint recalls.</strong> About 41% of Canadian notices are linked to a US notice for the same recall. The site counts these once as a single recall event, but some joint notices could not be matched and may be counted twice.</li>
+<li><strong>Different start dates.</strong> US records here run from 2000 (394 notices in the trend window). Canadian records start in 2008 (194 notices), because earlier online coverage is sparse.</li>
+<li><strong>Joint recalls.</strong> About 42% of Canadian notices are linked to a US notice for the same recall. The site counts these once as a single recall event, but some joint notices could not be matched and may be counted twice.</li>
 <li><strong>Different records.</strong> Health Canada’s open data has no product descriptions or recall dates, so both were read from each recall’s web page. Health Canada also changed its identification numbers over time, so two notices can share an ID.</li>
 <li><strong>Different units.</strong> US notices usually count units sold in the US, and Canadian notices count units sold in Canada.</li>
 <li><strong>Population size.</strong> Canada has about one-eighth of the US population, so its yearly counts are small and noisy.</li>
@@ -233,6 +233,10 @@ ul.task-list li input[type="checkbox"] {
 <section id="signals-are-prompts-not-conclusions" class="level2">
 <h2 class="anchored" data-anchor-id="signals-are-prompts-not-conclusions">9. Signals are prompts, not conclusions</h2>
 <p>The <a href="./signals.html">Signals</a> page flags years when a count is unusually high for its own history. With hundreds of comparisons, a few flags are expected by chance, and real changes in regulation or reporting can also trigger them. Each flag is a reason to read the recalls behind it.</p>
+</section>
+<section id="recent-notices-are-classified-automatically" class="level2">
+<h2 class="anchored" data-anchor-id="recent-notices-are-classified-automatically">10. Recent notices are classified automatically</h2>
+<p>The data are refreshed monthly. New notices are classified by the same rules that were validated on the v1.3 release, but they were not part of the validation samples. Each is marked <code>auto-classified, not hand-reviewed</code> in the dataset until it has been checked by hand. The flag history on the <a href="./signals.html">Signals</a> page before November 2026 is retrospective: it was computed later from the current data, so it may differ from what a system running at the time would have shown.</p>
 
 
 </section>
