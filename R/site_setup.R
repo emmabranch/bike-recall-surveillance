@@ -37,6 +37,24 @@ events <- trend |>
   ) |>
   mutate(recall_year = as.integer(format(recall_date, "%Y")))
 
+# Data currency and review status, quoted on Overview and Methods.
+# data_to is the date of the latest notice. data_downloaded is the date of
+# the last download, recorded by R/run_update.R in methods/raw_counts.csv.
+data_to <- max(recalls$recall_date)
+raw_counts_path <- here("methods", "raw_counts.csv")
+data_downloaded <- if (file.exists(raw_counts_path)) {
+  max(read_csv(raw_counts_path, col_types = cols(downloaded_on = col_date(), .default = col_character()))$downloaded_on)
+} else {
+  NA
+}
+review_count <- function(status) {
+  if (!"review_status" %in% names(recalls)) return(NA_integer_)
+  sum(recalls$review_status == status)
+}
+n_release  <- review_count("v1.3 release")
+n_reviewed <- review_count("reviewed")
+n_pending  <- review_count("auto-classified, not hand-reviewed")
+
 # Headline numbers
 n_events       <- nrow(events)
 n_notices      <- nrow(trend)

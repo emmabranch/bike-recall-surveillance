@@ -67,3 +67,7 @@ A recall is dated when it is announced. The products involved may have been made
 ## 9. Signals are prompts, not conclusions
 
 The [Signals](signals.qmd) page flags years when a count is unusually high for its own history. With hundreds of comparisons, a few flags are expected by chance, and real changes in regulation or reporting can also trigger them. Each flag is a reason to read the recalls behind it.
+
+## 10. Recent notices are classified automatically
+
+The data are refreshed monthly. New notices are classified by the same rules that were validated on the v1.3 release, but they were not part of the validation samples. Each is marked `auto-classified, not hand-reviewed` in the dataset until it has been checked by hand. The flag history on the [Signals](signals.qmd) page before November 2026 is retrospective: it was computed later from the current data, so it may differ from what a system running at the time would have shown.

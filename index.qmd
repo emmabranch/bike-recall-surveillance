@@ -30,7 +30,7 @@ Every bicycle, e-bike, and component recall published by the US Consumer Product
 
 [Open the dashboard](dashboard.qmd){.btn .btn-accent} [Key findings](#key-findings){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/bike-recall-surveillance){.btn .btn-ghost}
 
-[Background: one stripe per year since 2000, brighter in years with more recall events. Data: US CPSC (from 2000) and Health Canada (from 2008).]{.hero-note}
+[Background: one stripe per year since 2000, brighter in years with more recall events. Data: US CPSC (from 2000) and Health Canada (from 2008), to `r format(data_to, "%d %B %Y")`, refreshed monthly.]{.hero-note}
 
 ::::
 

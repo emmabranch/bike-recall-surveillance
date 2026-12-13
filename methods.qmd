@@ -81,7 +81,7 @@ dict <- read_csv(here("data", "data_dictionary.csv"), show_col_types = FALSE)
 | [US CPSC Recalls API](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information) | All recall records (title, description, products, hazards, injuries, remedies, units, country of manufacture) | Trends from 2000 |
 | [Health Canada Recalls and Safety Alerts](https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3) | Consumer product recalls from the open data file, plus each recall's web page for its date, description, hazard, units sold, and place of origin | Trends from 2008 |
 
-Data were downloaded in November 2026. Records up to `r format(max(recalls$recall_date), "%d %B %Y")` are included.
+Data were last downloaded on `r format(data_downloaded, "%d %B %Y")`. Records up to `r format(data_to, "%d %B %Y")` are included. The data are refreshed monthly (section 6b).
 
 ## 2. Case definition
 
@@ -144,6 +144,15 @@ US notices only. For each series and year from 2005, the expected count is the m
 
 Trends in annual counts use negative binomial regression (quasi-Poisson if that does not converge), reported as rate ratios per five years. Changes in the share of each failed part use differences in proportions with Newcombe 95% intervals. The fire hazard comparison uses a prevalence ratio with a log-scale 95% interval. The code is in `R/stats_helpers.R`.
 
+## 6b. Monthly updates and review
+
+- **Schedule.** On the 3rd of each month, an automated job (GitHub Actions) downloads both sources again, reruns every step from fetching Health Canada pages to classification, and renders this site. The result is proposed as a change and reviewed before it is published.
+- **Download check.** If either source returns fewer than 95% of the records in the previous download, the update stops.
+- **Same rules for new data.** The case definition and classification rules (v1.3) are not refit when new notices arrive, so new notices are classified exactly as the validated ones were.
+- **Review status.** Each notice has a `review_status`. Notices in the validated v1.3 release are `v1.3 release`. Notices added later, and earlier notices whose classification changed because the regulator revised the notice, are `auto-classified, not hand-reviewed` until checked by hand, and then `reviewed`. Corrections found in review are recorded with reasons in [`classification_overrides.csv`](https://github.com/emmabranch/bike-recall-surveillance/blob/main/methods/classification_overrides.csv), and each check in [`review_log.csv`](https://github.com/emmabranch/bike-recall-surveillance/blob/main/methods/review_log.csv). Currently: `r n_release` v1.3 release, `r n_reviewed` reviewed, and `r n_pending` awaiting review.
+- **Signal log.** Each update records the Watch and Signal status of every series in [`signal_log.csv`](data/signal_log.csv). Rows marked `retrospective` (month ends from January 2024 to October 2026) were computed later from the current data, not recorded at the time.
+- **Revised notices.** Regulators sometimes revise older notices. Each update's change report lists every changed field, and changed notices return to review.
+
 ## 7. Data dictionary
 
 ```{r dictionary}
@@ -157,6 +166,7 @@ kable(dict |> transmute(Variable = paste0("`", variable, "`"), Type = type, Desc
 - [`bike_recalls.csv`](data/bike_recalls.csv): one row per recall notice (cases only)
 - [`bike_recalls.parquet`](data/bike_recalls.parquet): the same data with dates and logical columns preserved
 - [`data_dictionary.csv`](data/data_dictionary.csv): every column, with descriptions and completeness
+- [`signal_log.csv`](data/signal_log.csv): the Watch and Signal status of every series at each update (section 6b)
 
 To count recalls across both countries, count distinct `event_id` values. For trends, filter to `in_trend_window`.
 

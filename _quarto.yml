@@ -14,6 +14,7 @@ project:
     - data/bike_recalls.csv
     - data/bike_recalls.parquet
     - data/data_dictionary.csv
+    - data/signal_log.csv
     - images/motif.svg
     - js/eb_charts.js
 

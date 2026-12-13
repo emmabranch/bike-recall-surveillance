@@ -19,6 +19,7 @@ Every bicycle, e-bike, and bicycle component recall published by the US Consumer
 - **Tests the main patterns:** negative binomial trend tests for recall counts, Newcombe intervals for changes in the mix of failed parts, and a prevalence ratio for fire hazards on e-bikes.
 - Presents it all as a seven-page Quarto website: overview, trends, e-bikes, signals, an interactive dashboard (Observable JS, no server), caveats, and methods.
 - Publishes a documented dataset (CSV and Parquet) with a data dictionary.
+- **Updates monthly:** a scheduled GitHub Action downloads both sources again, reruns the pipeline, and opens a pull request with a change report (new and changed notices, notices awaiting review, and signal changes). Nothing is published until the pull request is reviewed and merged. New notices are marked as not hand-reviewed until they are checked.
 
 The analysis is industry-wide. It does not rank or compare companies. Brand names appear only as published in the official notices.
 
@@ -32,20 +33,24 @@ This is an independent project using public data. It is not affiliated with or e
 
 ## How to reproduce
 
-1. Install R (4.3 or later), Quarto, and these packages: `httr2`, `jsonlite`, `dplyr`, `readr`, `stringr`, `purrr`, `tibble`, `tidyr`, `rvest`, `here`, `scales`, `openxlsx`, `readxl`, `arrow`, `knitr`.
-2. Run the scripts in the `R/` folder, in this order:
-   - `01_explore_sources.R` downloads the CPSC and Health Canada data into `data-raw/`
-   - `02_profile_candidates.R` profiles the candidate records
-   - `03_fetch_hc_pages.R` fetches each Health Canada recall page (about 10 minutes; pages are cached)
+1. Install R (4.6.2, as recorded in `renv.lock`) and Quarto. Open the project and run `renv::restore()` to install the same package versions.
+2. To refresh the data, run `Rscript R/run_update.R` from the project folder. It downloads both sources, checks their record counts against `methods/raw_counts.csv`, runs the pipeline scripts below in order, and writes a change report to `data-interim/change_report.md`. The same script runs monthly on GitHub Actions (`.github/workflows/monthly-update.yml`), which opens a pull request instead of publishing.
+3. The pipeline scripts in `R/`, as run by `run_update.R`:
+   - `03_fetch_hc_pages.R` fetches each Health Canada recall page (about 10 minutes the first time; pages are cached)
    - `04_parse_hc_pages.R` reads dates, descriptions, and hazards from those pages
    - `05_apply_case_definition.R` applies the case definition and links joint recalls
-   - `06_classify_cases.R` classifies each case and writes `data/bike_recalls.csv`
+   - `06_classify_cases.R` classifies each case, applies documented corrections, and writes `data/bike_recalls.csv`
+   - `12_review_status.R` marks notices added or changed since the v1.3 release and writes `methods/review_queue.csv`
+   - `10_data_dictionary.R` writes the data dictionary and Parquet file
+   - `13_signal_log.R` adds this update to `data/signal_log.csv`
+4. Scripts that are not part of the monthly update:
+   - `01_explore_sources.R` and `02_profile_candidates.R` explore and profile the sources
    - `07_make_validation_sample.R` and `09_make_holdout_sample.R` draw the validation samples (they will not overwrite existing workbooks)
    - `08_score_validation.R` and `11_score_holdout.R` score the hand labels against the rules
-   - `10_data_dictionary.R` writes the data dictionary and Parquet file
-3. Run `quarto render`. The site is written to `docs/`.
+   - `signal_log_backfill.R` added the retrospective month-end rows to the signal log (run once)
+5. Run `quarto render`. The site is written to `docs/`.
 
-Manual decisions are in `methods/manual_overrides.csv`, `methods/manual_links.csv`, `validation/adjudication.csv`, and `validation/holdout_adjudication.csv`, each with a written reason. The case definition is in `methods/case-definition.md`.
+Manual decisions are in `methods/manual_overrides.csv`, `methods/manual_links.csv`, `methods/classification_overrides.csv`, `methods/review_log.csv`, `validation/adjudication.csv`, and `validation/holdout_adjudication.csv`, each with a written reason. The case definition is in `methods/case-definition.md`.
 
 ## Limitations
 
@@ -56,6 +61,8 @@ Manual decisions are in `methods/manual_overrides.csv`, `methods/manual_links.cs
 - The classification rules agree with hand labels most of the time, but not always: on the holdout sample, 82% for the failed part and 94% for the hazard. Older US records often have almost no hazard text.
 - Recall notices rarely state top speed or motor power, so e-bikes cannot be reliably separated from faster electric motorbikes sold as e-bikes.
 - Validation labels were made by the author, who also wrote the rules. An independent expert review is planned.
+- Notices added after the v1.3 release are classified by the same rules but were not in the validation samples. They are marked `auto-classified, not hand-reviewed` until checked.
+- The Signals page flag history before November 2026 was computed retrospectively from later data.
 
 ## About me
 
