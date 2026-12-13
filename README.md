@@ -25,8 +25,8 @@ The analysis is industry-wide. It does not rank or compare companies. Brand name
 
 ## Data and licences
 
-- **US recalls:** US Consumer Product Safety Commission, [Recalls API](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information). US government work, public domain. Accessed November 2026.
-- **Canadian recalls:** Health Canada, [Recalls and Safety Alerts](https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3) open data and individual recall pages on recalls-rappels.canada.ca. Contains information licensed under the Open Government Licence – Canada. Accessed November 2026.
+- **US recalls:** US Consumer Product Safety Commission, [Recalls API](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information). US government work, public domain. Accessed monthly since November 2026.
+- **Canadian recalls:** Health Canada, [Recalls and Safety Alerts](https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3) open data and individual recall pages on recalls-rappels.canada.ca. Contains information licensed under the Open Government Licence – Canada. Accessed monthly since November 2026.
 - **Code:** MIT licence (see [`LICENSE`](LICENSE)). Data keep their original licences, listed above.
 
 This is an independent project using public data. It is not affiliated with or endorsed by CPSC, Health Canada, or any company named in the records.

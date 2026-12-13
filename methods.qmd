@@ -173,8 +173,8 @@ To count recalls across both countries, count distinct `event_id` values. For tr
 ## 9. Data credits and licences
 
 ::: {.source-list}
-- US Consumer Product Safety Commission, Recalls API (saferproducts.gov). US government work, public domain. Accessed November 2026.
-- Health Canada, Recalls and Safety Alerts (open.canada.ca and recalls-rappels.canada.ca). Contains information licensed under the Open Government Licence – Canada. Accessed November 2026.
+- US Consumer Product Safety Commission, Recalls API (saferproducts.gov). US government work, public domain. Accessed monthly since November 2026.
+- Health Canada, Recalls and Safety Alerts (open.canada.ca and recalls-rappels.canada.ca). Contains information licensed under the Open Government Licence – Canada. Accessed monthly since November 2026.
 - Code: MIT licence. Data keep their original licences.
 :::
 
